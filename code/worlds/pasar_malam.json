@@ -1,0 +1,98 @@
+{
+ "kata_kunci": "pasar malam|bianglala|wahana|karnaval|loket",
+ "waktu": "malam",
+ "langit": "malam_neon",
+ "tanah": "basah_tanah",
+ "pantulan": 0.45,
+ "cuaca": "debu",
+ "warna_tokoh": [
+  0.96,
+  0.92,
+  0.95
+ ],
+ "warna_tepi": [
+  255,
+  190,
+  120
+ ],
+ "terang": 0.2,
+ "benda": [
+  {
+   "jenis": "kejauhan",
+   "tipe": "kota",
+   "z": 30
+  },
+  {
+   "jenis": "bianglala",
+   "pos": [
+    0.4,
+    15
+   ],
+   "radius": 4.3
+  },
+  {
+   "jenis": "kios",
+   "pos": [
+    2.0,
+    7.2
+   ],
+   "teks": "LOKET"
+  },
+  {
+   "jenis": "kios",
+   "pos": [
+    -2.8,
+    9.5
+   ],
+   "teks": "ARUM MANIS",
+   "warna": [
+    40,
+    100,
+    170
+   ]
+  },
+  {
+   "jenis": "papan",
+   "teks": "PASAR|MALAM",
+   "pos": [
+    -1.55,
+    6.3
+   ],
+   "y": 1.35,
+   "lampu": true
+  },
+  {
+   "jenis": "lampu_gantung",
+   "z": [
+    5.2,
+    8,
+    12
+   ]
+  },
+  {
+   "jenis": "semak",
+   "x": 2.6,
+   "z": [
+    3.6,
+    9
+   ]
+  },
+  {
+   "jenis": "tenda",
+   "z": [
+    11,
+    14,
+    18
+   ]
+  },
+  {
+   "jenis": "lampu_gantung",
+   "z": [
+    6.4,
+    10
+   ],
+   "y": 4.4,
+   "sag": 0.7
+  }
+ ]
+}

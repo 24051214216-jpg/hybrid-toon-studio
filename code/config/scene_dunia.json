@@ -1,0 +1,498 @@
+{
+ "project": {
+  "width": 1440,
+  "height": 2560,
+  "fps": 30,
+  "audio": null,
+  "vignette": 0.16,
+  "grain": 2
+ },
+ "shots": [
+  {
+   "world": "pasar_malam",
+   "time": "malam",
+   "duration": 2.26,
+   "camera": [
+    {
+     "t": 0,
+     "x": -0.035,
+     "y": 1.4,
+     "z": 0,
+     "lens": 1.8
+    },
+    {
+     "t": 2.26,
+     "x": -0.055,
+     "y": 1.4,
+     "z": 0.1,
+     "lens": 1.9,
+     "ease": "ease_in_out"
+    }
+   ],
+   "characters": [
+    {
+     "rig": "assets/characters/dul",
+     "pos": [
+      -0.46,
+      4.2
+     ],
+     "height": 1.75,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "terpesona"
+      }
+     ],
+     "talk": [
+      [
+       0.2,
+       1.86
+      ]
+     ]
+    },
+    {
+     "rig": "assets/characters/tari",
+     "pos": [
+      0.46,
+      4.2
+     ],
+     "height": 1.75,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "neutral"
+      }
+     ]
+    }
+   ],
+   "captions": [
+    {
+     "t0": 0.15,
+     "t1": 2.11,
+     "text": "Wah, bianglalanya nyala semua!"
+    }
+   ]
+  },
+  {
+   "world": "pasar_malam",
+   "time": "malam",
+   "duration": 1.92,
+   "camera": [
+    {
+     "t": 0,
+     "x": 0.035,
+     "y": 1.4,
+     "z": 0,
+     "lens": 1.8
+    },
+    {
+     "t": 1.92,
+     "x": 0.055,
+     "y": 1.4,
+     "z": 0.1,
+     "lens": 1.9,
+     "ease": "ease_in_out"
+    }
+   ],
+   "characters": [
+    {
+     "rig": "assets/characters/dul",
+     "pos": [
+      -0.46,
+      4.2
+     ],
+     "height": 1.75,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "terpesona"
+      }
+     ]
+    },
+    {
+     "rig": "assets/characters/tari",
+     "pos": [
+      0.46,
+      4.2
+     ],
+     "height": 1.75,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "senyum"
+      }
+     ],
+     "talk": [
+      [
+       0.2,
+       1.52
+      ]
+     ]
+    }
+   ],
+   "captions": [
+    {
+     "t0": 0.15,
+     "t1": 1.77,
+     "text": "Traktir ya, Dul."
+    }
+   ]
+  },
+  {
+   "world": "pantai",
+   "time": "siang",
+   "duration": 1.92,
+   "camera": [
+    {
+     "t": 0,
+     "x": 0.0,
+     "y": 1.4,
+     "z": 0,
+     "lens": 1.85
+    },
+    {
+     "t": 1.92,
+     "x": 0.0,
+     "y": 1.4,
+     "z": 0.1,
+     "lens": 1.95,
+     "ease": "ease_in_out"
+    }
+   ],
+   "characters": [
+    {
+     "rig": "assets/characters/bayu",
+     "pos": [
+      0,
+      3.9
+     ],
+     "height": 1.75,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "happy"
+      }
+     ],
+     "talk": [
+      [
+       0.2,
+       1.52
+      ]
+     ],
+     "bones": {
+      "arm_R": [
+       {
+        "t": 0,
+        "rot": 0
+       },
+       {
+        "t": 0.35,
+        "rot": -115,
+        "ease": "back_out"
+       },
+       {
+        "t": 0.65,
+        "rot": -92
+       },
+       {
+        "t": 0.95,
+        "rot": -118
+       },
+       {
+        "t": 1.3,
+        "rot": -100
+       }
+      ]
+     }
+    }
+   ],
+   "captions": [
+    {
+     "t0": 0.15,
+     "t1": 1.77,
+     "text": "Lihat istana pasirku!"
+    }
+   ],
+   "transition": "fade"
+  },
+  {
+   "world": "stasiun",
+   "time": "malam",
+   "duration": 1.92,
+   "camera": [
+    {
+     "t": 0,
+     "x": 0.0,
+     "y": 1.4,
+     "z": 0,
+     "lens": 1.85
+    },
+    {
+     "t": 1.92,
+     "x": 0.0,
+     "y": 1.4,
+     "z": 0.1,
+     "lens": 1.95,
+     "ease": "ease_in_out"
+    }
+   ],
+   "characters": [
+    {
+     "rig": "assets/characters/galih",
+     "pos": [
+      0,
+      3.9
+     ],
+     "height": 1.75,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "cemas"
+      }
+     ],
+     "talk": [
+      [
+       0.2,
+       1.52
+      ]
+     ],
+     "fx": [
+      {
+       "t": 0.2,
+       "dur": 1.6199999999999999,
+       "name": "sweat"
+      }
+     ]
+    }
+   ],
+   "captions": [
+    {
+     "t0": 0.15,
+     "t1": 1.77,
+     "text": "Keretanya telat lagi..."
+    }
+   ],
+   "weather": "hujan",
+   "transition": "fade"
+  },
+  {
+   "world": "warung_bulan",
+   "time": "malam",
+   "duration": 2.94,
+   "camera": [
+    {
+     "t": 0,
+     "x": 0.0,
+     "y": 1.4,
+     "z": 0,
+     "lens": 1.85
+    },
+    {
+     "t": 2.94,
+     "x": 0.0,
+     "y": 1.4,
+     "z": 0.1,
+     "lens": 1.95,
+     "ease": "ease_in_out"
+    }
+   ],
+   "characters": [
+    {
+     "rig": "assets/characters/mbok_sari",
+     "pos": [
+      0,
+      3.9
+     ],
+     "height": 1.75,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "surprised"
+      }
+     ],
+     "talk": [
+      [
+       0.2,
+       2.54
+      ]
+     ],
+     "move": [
+      {
+       "t": 0,
+       "squash": 1,
+       "lift": 0
+      },
+      {
+       "t": 0.15,
+       "squash": 0.85,
+       "lift": 0
+      },
+      {
+       "t": 0.4,
+       "squash": 1.1,
+       "lift": 180,
+       "ease": "ease_out"
+      },
+      {
+       "t": 0.65,
+       "squash": 0.9,
+       "lift": 0,
+       "ease": "ease_in"
+      },
+      {
+       "t": 0.85,
+       "squash": 1,
+       "lift": 0
+      }
+     ]
+    }
+   ],
+   "captions": [
+    {
+     "t0": 0.15,
+     "t1": 1.47,
+     "text": "Lho, kok warungku pindah"
+    },
+    {
+     "t0": 1.47,
+     "t1": 2.79,
+     "text": "ke bulan?!"
+    }
+   ],
+   "transition": "fade"
+  },
+  {
+   "world": "hutan_sungai",
+   "time": "siang",
+   "duration": 2.26,
+   "camera": [
+    {
+     "t": 0,
+     "x": -0.035,
+     "y": 1.4,
+     "z": 0,
+     "lens": 1.8
+    },
+    {
+     "t": 2.26,
+     "x": -0.055,
+     "y": 1.4,
+     "z": 0.1,
+     "lens": 1.9,
+     "ease": "ease_in_out"
+    }
+   ],
+   "characters": [
+    {
+     "rig": "assets/characters/kiki",
+     "pos": [
+      -0.46,
+      4.2
+     ],
+     "height": 1.75,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "takut"
+      }
+     ],
+     "talk": [
+      [
+       0.2,
+       1.86
+      ]
+     ]
+    },
+    {
+     "rig": "assets/characters/jarot",
+     "pos": [
+      0.46,
+      4.2
+     ],
+     "height": 1.2,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "neutral"
+      }
+     ]
+    }
+   ],
+   "captions": [
+    {
+     "t0": 0.15,
+     "t1": 2.11,
+     "text": "Jarot, kamu di mana?"
+    }
+   ],
+   "caption_y": 0.86,
+   "transition": "fade"
+  },
+  {
+   "world": "hutan_sungai",
+   "time": "siang",
+   "duration": 1.8,
+   "camera": [
+    {
+     "t": 0,
+     "x": 0.035,
+     "y": 1.4,
+     "z": 0,
+     "lens": 1.8
+    },
+    {
+     "t": 1.8,
+     "x": 0.055,
+     "y": 1.4,
+     "z": 0.1,
+     "lens": 1.9,
+     "ease": "ease_in_out"
+    }
+   ],
+   "characters": [
+    {
+     "rig": "assets/characters/kiki",
+     "pos": [
+      -0.46,
+      4.2
+     ],
+     "height": 1.75,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "takut"
+      }
+     ]
+    },
+    {
+     "rig": "assets/characters/jarot",
+     "pos": [
+      0.46,
+      4.2
+     ],
+     "height": 1.2,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "senang"
+      }
+     ],
+     "talk": [
+      [
+       0.2,
+       1.4
+      ]
+     ]
+    }
+   ],
+   "captions": [
+    {
+     "t0": 0.15,
+     "t1": 1.65,
+     "text": "Mbeeek."
+    }
+   ],
+   "caption_y": 0.86
+  }
+ ]
+}

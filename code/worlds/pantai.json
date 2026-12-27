@@ -1,0 +1,50 @@
+{
+ "kata_kunci": "pantai|istana pasir|laut|ombak|pesisir",
+ "waktu": "siang",
+ "langit": "siang",
+ "tanah": "pasir",
+ "cuaca": null,
+ "terang": 0.15,
+ "benda": [
+  {
+   "jenis": "laut",
+   "z": 20
+  },
+  {
+   "jenis": "kejauhan",
+   "tipe": "bukit",
+   "z": 48,
+   "n": 9
+  },
+  {
+   "jenis": "istana",
+   "pos": [
+    0.3,
+    13
+   ],
+   "s": 0.95
+  },
+  {
+   "jenis": "palem",
+   "pos": [
+    -4.2,
+    9.5
+   ]
+  },
+  {
+   "jenis": "palem",
+   "pos": [
+    5.0,
+    13
+   ],
+   "s": 1.1
+  },
+  {
+   "jenis": "ember",
+   "pos": [
+    -1.35,
+    5.2
+   ]
+  }
+ ]
+}

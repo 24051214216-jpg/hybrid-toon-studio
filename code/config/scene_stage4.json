@@ -1,0 +1,33 @@
+{
+ "project": {"width":1440,"height":2560,"fps":30,"audio":null,"vignette":0.18,"grain":3},
+ "shots": [
+  {"duration":3.0,
+   "background":[{"image":"assets/backgrounds/far.png","depth":0.3,"blur":5},
+                 {"image":"assets/backgrounds/mid.png","depth":1.0},
+                 {"image":"assets/backgrounds/front.png","depth":1.35,"blur":9}],
+   "camera":[{"t":0,"zoom":1.0},{"t":3,"zoom":1.12,"ease":"ease_in_out"}],
+   "characters":[{"rig":"assets/characters/bibo",
+     "expressions":[{"t":0,"name":"neutral"},{"t":1.0,"name":"happy"}],
+     "talk":[[1.6,2.8]],
+     "bones":{"arm_R":[{"t":0,"rot":0},{"t":1.0,"rot":0},{"t":1.4,"rot":-115,"ease":"back_out"},{"t":1.7,"rot":-90,"ease":"ease_in_out"},{"t":2.0,"rot":-120,"ease":"ease_in_out"},{"t":2.3,"rot":-90,"ease":"ease_in_out"},{"t":2.8,"rot":0,"ease":"ease_in_out"}],
+              "head":[{"t":0,"rot":0},{"t":1.4,"rot":7,"ease":"back_out"},{"t":2.8,"rot":0,"ease":"ease_in_out"}]}}]},
+  {"duration":1.8,
+   "background":[{"image":"assets/backgrounds/far.png","depth":0.3,"blur":12},
+                 {"image":"assets/backgrounds/mid.png","depth":1.0,"blur":8}],
+   "camera":[{"t":0,"zoom":1.75,"y":-260},{"t":0.55,"zoom":1.75,"y":-260},{"t":0.75,"zoom":2.15,"y":-330,"ease":"back_out"}],
+   "shake":[{"t":0.6,"dur":0.4,"amp":22}],
+   "grade":[1.04,0.96,0.95],
+   "characters":[{"rig":"assets/characters/bibo",
+     "expressions":[{"t":0,"name":"neutral"},{"t":0.6,"name":"surprised"}],
+     "move":[{"t":0,"squash":1},{"t":0.5,"squash":1},{"t":0.6,"squash":0.86,"ease":"ease_out"},{"t":0.75,"squash":1.12,"ease":"ease_out"},{"t":1.1,"squash":1,"ease":"back_out"}]}]},
+  {"duration":2.2,
+   "background":[{"image":"assets/backgrounds/far.png","depth":0.3,"blur":4},
+                 {"image":"assets/backgrounds/mid.png","depth":1.0},
+                 {"image":"assets/backgrounds/front.png","depth":1.35,"blur":9}],
+   "characters":[{"rig":"assets/characters/bibo",
+     "expressions":[{"t":0,"name":"happy"}],
+     "move":[{"t":0,"lift":0,"squash":1},{"t":0.35,"squash":0.75,"ease":"ease_out"},{"t":0.55,"lift":180,"squash":1.18,"ease":"ease_out"},{"t":0.85,"lift":380,"squash":1,"ease":"ease_out"},{"t":1.25,"lift":0,"squash":1.15,"ease":"ease_in"},{"t":1.4,"squash":0.75,"ease":"ease_out"},{"t":1.75,"squash":1,"ease":"back_out"}],
+     "bones":{"arm_L":[{"t":0,"rot":0},{"t":0.35,"rot":-20},{"t":0.85,"rot":110,"ease":"back_out"},{"t":1.4,"rot":0,"ease":"ease_in_out"}],
+              "arm_R":[{"t":0,"rot":0},{"t":0.35,"rot":20},{"t":0.85,"rot":-110,"ease":"back_out"},{"t":1.4,"rot":0,"ease":"ease_in_out"}]}}]}
+ ]
+}

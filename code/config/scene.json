@@ -1,0 +1,136 @@
+{
+  "project": {
+    "width": 1440,
+    "height": 2560,
+    "fps": 30,
+    "duration": 6.0,
+    "background": "assets/backgrounds/sample_bg.png",
+    "audio": null
+  },
+  "camera": {
+    "keyframes": [
+      {
+        "t": 0.0,
+        "zoom": 1.0,
+        "x": 0,
+        "y": 0,
+        "ease": "ease_out"
+      },
+      {
+        "t": 2.0,
+        "zoom": 1.1,
+        "x": 0,
+        "y": -35,
+        "ease": "ease_in_out"
+      },
+      {
+        "t": 4.5,
+        "zoom": 1.24,
+        "x": 0,
+        "y": -55,
+        "ease": "ease_out"
+      },
+      {
+        "t": 6.0,
+        "zoom": 1.0,
+        "x": 0,
+        "y": 0,
+        "ease": "linear"
+      }
+    ],
+    "shake": {
+      "start": 4.35,
+      "end": 4.65,
+      "amplitude": 9,
+      "frequency": 24
+    }
+  },
+  "characters": [
+    {
+      "name": "hero",
+      "expressions": {
+        "neutral": "assets/characters/hero_neutral.png",
+        "happy": "assets/characters/hero_happy.png",
+        "surprised": "assets/characters/hero_surprised.png"
+      },
+      "expression_events": [
+        {
+          "t": 0.0,
+          "expression": "neutral"
+        },
+        {
+          "t": 1.2,
+          "expression": "happy"
+        },
+        {
+          "t": 3.6,
+          "expression": "surprised"
+        }
+      ],
+      "keyframes": [
+        {
+          "t": 0.0,
+          "x": 720,
+          "y": 1560,
+          "scale": 0.78,
+          "rotation": 0,
+          "ease": "ease_out"
+        },
+        {
+          "t": 1.5,
+          "x": 720,
+          "y": 1510,
+          "scale": 0.82,
+          "rotation": -2,
+          "ease": "ease_in_out"
+        },
+        {
+          "t": 3.5,
+          "x": 720,
+          "y": 1560,
+          "scale": 0.78,
+          "rotation": 2,
+          "ease": "ease_out"
+        },
+        {
+          "t": 6.0,
+          "x": 720,
+          "y": 1560,
+          "scale": 0.78,
+          "rotation": 0,
+          "ease": "linear"
+        }
+      ],
+      "effects": {
+        "glow": 0.0,
+        "blur": 0.0
+      }
+    }
+  ],
+  "editing": {
+    "transition_in": {
+      "type": "fade",
+      "duration": 0.35
+    },
+    "transition_out": {
+      "type": "fade",
+      "duration": 0.45
+    }
+  },
+  "effects": {
+    "tint": [
+      255,
+      255,
+      255,
+      0
+    ],
+    "vignette": 0.12,
+    "particles": {
+      "enabled": true,
+      "count": 24,
+      "speed": 28,
+      "size": 4,
+      "seed": 12
+    }
+  }
+}

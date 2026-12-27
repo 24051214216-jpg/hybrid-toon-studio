@@ -1,0 +1,52 @@
+{
+ "kata_kunci": "hutan|sungai|rimba|air terjun",
+ "waktu": "siang",
+ "langit": "hutan",
+ "tanah": "sungai",
+ "pantulan": 0.5,
+ "cuaca": "kunang",
+ "warna_tokoh": [
+  0.93,
+  1.0,
+  0.92
+ ],
+ "warna_tepi": [
+  226,
+  255,
+  170
+ ],
+ "terang": 0.25,
+ "benda": [
+  {
+   "jenis": "pepohonan",
+   "n": 24
+  },
+  {
+   "jenis": "semak",
+   "x": 2.0,
+   "z": [
+    3.6,
+    18
+   ]
+  },
+  {
+   "jenis": "daun_jatuh",
+   "n": 90
+  },
+  {
+   "jenis": "kanopi"
+  },
+  {
+   "jenis": "kejauhan",
+   "tipe": "pohon",
+   "z": 30,
+   "n": 34
+  },
+  {
+   "jenis": "kejauhan",
+   "tipe": "bukit",
+   "z": 36,
+   "n": 14
+  }
+ ]
+}

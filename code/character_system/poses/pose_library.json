@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "poses": [
+    {
+      "id": "idle",
+      "description": "Idle",
+      "bone_transforms": {},
+      "notes": "Add character-specific transforms and timing."
+    },
+    {
+      "id": "walk",
+      "description": "Walk",
+      "bone_transforms": {},
+      "notes": "Add character-specific transforms and timing."
+    },
+    {
+      "id": "run",
+      "description": "Run",
+      "bone_transforms": {},
+      "notes": "Add character-specific transforms and timing."
+    },
+    {
+      "id": "talk",
+      "description": "Talk",
+      "bone_transforms": {},
+      "notes": "Add character-specific transforms and timing."
+    },
+    {
+      "id": "gesture",
+      "description": "Gesture",
+      "bone_transforms": {},
+      "notes": "Add character-specific transforms and timing."
+    },
+    {
+      "id": "custom",
+      "description": "Custom",
+      "bone_transforms": {},
+      "notes": "Add character-specific transforms and timing."
+    }
+  ]
+}

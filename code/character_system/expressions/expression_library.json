@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "expressions": [
+    {
+      "id": "neutral",
+      "description": "Neutral",
+      "layer_overrides": {},
+      "mouth_variant": "neutral",
+      "eye_variant": "neutral",
+      "eyebrow_variant": "neutral"
+    },
+    {
+      "id": "happy",
+      "description": "Happy",
+      "layer_overrides": {},
+      "mouth_variant": "happy",
+      "eye_variant": "happy",
+      "eyebrow_variant": "happy"
+    },
+    {
+      "id": "sad",
+      "description": "Sad",
+      "layer_overrides": {},
+      "mouth_variant": "sad",
+      "eye_variant": "sad",
+      "eyebrow_variant": "sad"
+    },
+    {
+      "id": "angry",
+      "description": "Angry",
+      "layer_overrides": {},
+      "mouth_variant": "angry",
+      "eye_variant": "angry",
+      "eyebrow_variant": "angry"
+    },
+    {
+      "id": "surprised",
+      "description": "Surprised",
+      "layer_overrides": {},
+      "mouth_variant": "surprised",
+      "eye_variant": "surprised",
+      "eyebrow_variant": "surprised"
+    },
+    {
+      "id": "laughing",
+      "description": "Laughing",
+      "layer_overrides": {},
+      "mouth_variant": "laughing",
+      "eye_variant": "laughing",
+      "eyebrow_variant": "laughing"
+    },
+    {
+      "id": "crying",
+      "description": "Crying",
+      "layer_overrides": {},
+      "mouth_variant": "crying",
+      "eye_variant": "crying",
+      "eyebrow_variant": "crying"
+    },
+    {
+      "id": "custom",
+      "description": "Custom",
+      "layer_overrides": {},
+      "mouth_variant": "custom",
+      "eye_variant": "custom",
+      "eyebrow_variant": "custom"
+    }
+  ]
+}

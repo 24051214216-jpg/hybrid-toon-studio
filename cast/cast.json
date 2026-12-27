@@ -1,0 +1,105 @@
+{
+ "bibo": {
+  "nama": "Bibo",
+  "sifat": "ceria, ceroboh, penasaran",
+  "head": "round",
+  "skin": [
+   255,
+   172,
+   62
+  ],
+  "shirt": [
+   52,
+   148,
+   140
+  ],
+  "top": "leaf",
+  "eye": 66
+ },
+ "mochi": {
+  "nama": "Mochi",
+  "sifat": "kalem, pintar, suka menyindir",
+  "head": "drop",
+  "skin": [
+   126,
+   214,
+   178
+  ],
+  "shirt": [
+   232,
+   96,
+   128
+  ],
+  "top": "curl",
+  "eye": 58
+ },
+ "tika": {
+  "nama": "Tika",
+  "sifat": "heboh, pemberani, gampang marah",
+  "head": "tufts",
+  "skin": [
+   166,
+   132,
+   224
+  ],
+  "shirt": [
+   250,
+   200,
+   70
+  ],
+  "top": "none",
+  "eye": 70
+ },
+ "pakroti": {
+  "nama": "Pak Roti",
+  "sifat": "guru yang sabar tapi lelah",
+  "head": "toast",
+  "skin": [
+   238,
+   190,
+   112
+  ],
+  "shirt": [
+   92,
+   110,
+   160
+  ],
+  "top": "none",
+  "eye": 50
+ },
+ "dul": {
+  "nama": "Dul",
+  "sifat": "penasaran, sok tahu, gampang panik",
+  "rig": "vektor"
+ },
+ "mbok_sari": {
+  "nama": "Mbok Sari",
+  "sifat": "penjual jamu yang galak tapi perhatian",
+  "rig": "vektor"
+ },
+ "kiki": {
+  "nama": "Kiki",
+  "sifat": "ceria, keras kepala, banyak akal",
+  "rig": "vektor"
+ },
+ "bayu": {
+  "nama": "Bayu",
+  "sifat": "pelamun, suka musik, kagetnya lebay",
+  "rig": "vektor"
+ },
+ "tari": {
+  "nama": "Tari",
+  "sifat": "cuek, sarkas, jago gambar",
+  "rig": "vektor"
+ },
+ "galih": {
+  "nama": "Galih",
+  "sifat": "kalem, teliti, takut kecoa",
+  "rig": "vektor"
+ },
+ "jarot": {
+  "nama": "Jarot",
+  "sifat": "kambing malas yang suka makan apa saja",
+  "rig": "vektor"
+ }
+}

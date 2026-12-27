@@ -1,0 +1,3 @@
+# Hanya untuk membangun ulang latar 3D atau karakter vektor; render video tidak membutuhkannya
+bpy
+cairosvg

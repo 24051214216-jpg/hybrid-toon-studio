@@ -1,0 +1,402 @@
+{
+ "project": {
+  "width": 1440,
+  "height": 2560,
+  "fps": 30,
+  "audio": null,
+  "vignette": 0.15,
+  "grain": 2
+ },
+ "shots": [
+  {
+   "world": "classroom",
+   "duration": 2.0,
+   "camera": [
+    {
+     "t": 0,
+     "x": -0.9,
+     "z": -0.6,
+     "yaw": 8
+    },
+    {
+     "t": 2,
+     "x": 0.9,
+     "z": 0.4,
+     "yaw": -8,
+     "ease": "ease_in_out"
+    }
+   ],
+   "characters": [
+    {
+     "rig": "assets/characters/bibo",
+     "pos": [
+      0,
+      4.2
+     ],
+     "height": 1.7,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "neutral"
+      },
+      {
+       "t": 0.5,
+       "name": "happy"
+      }
+     ],
+     "bones": {
+      "arm_R": [
+       {
+        "t": 0,
+        "rot": 0
+       },
+       {
+        "t": 0.5,
+        "rot": 0
+       },
+       {
+        "t": 0.9,
+        "rot": -110,
+        "ease": "back_out"
+       },
+       {
+        "t": 1.6,
+        "rot": -90
+       },
+       {
+        "t": 2,
+        "rot": 0,
+        "ease": "ease_in_out"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "world": "bedroom",
+   "duration": 2.0,
+   "camera": [
+    {
+     "t": 0,
+     "x": -0.9,
+     "z": -0.6,
+     "yaw": 8
+    },
+    {
+     "t": 2,
+     "x": 0.9,
+     "z": 0.4,
+     "yaw": -8,
+     "ease": "ease_in_out"
+    }
+   ],
+   "characters": [
+    {
+     "rig": "assets/characters/bibo",
+     "pos": [
+      0,
+      4.2
+     ],
+     "height": 1.7,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "neutral"
+      },
+      {
+       "t": 0.5,
+       "name": "neutral"
+      }
+     ],
+     "bones": {
+      "arm_R": [
+       {
+        "t": 0,
+        "rot": 0
+       },
+       {
+        "t": 0.5,
+        "rot": 0
+       },
+       {
+        "t": 0.9,
+        "rot": -110,
+        "ease": "back_out"
+       },
+       {
+        "t": 1.6,
+        "rot": -90
+       },
+       {
+        "t": 2,
+        "rot": 0,
+        "ease": "ease_in_out"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "world": "cafe",
+   "duration": 2.0,
+   "camera": [
+    {
+     "t": 0,
+     "x": -0.9,
+     "z": -0.6,
+     "yaw": 8
+    },
+    {
+     "t": 2,
+     "x": 0.9,
+     "z": 0.4,
+     "yaw": -8,
+     "ease": "ease_in_out"
+    }
+   ],
+   "characters": [
+    {
+     "rig": "assets/characters/bibo",
+     "pos": [
+      0,
+      4.2
+     ],
+     "height": 1.7,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "neutral"
+      },
+      {
+       "t": 0.5,
+       "name": "surprised"
+      }
+     ],
+     "bones": {
+      "arm_R": [
+       {
+        "t": 0,
+        "rot": 0
+       },
+       {
+        "t": 0.5,
+        "rot": 0
+       },
+       {
+        "t": 0.9,
+        "rot": -110,
+        "ease": "back_out"
+       },
+       {
+        "t": 1.6,
+        "rot": -90
+       },
+       {
+        "t": 2,
+        "rot": 0,
+        "ease": "ease_in_out"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "world": "street",
+   "duration": 2.0,
+   "camera": [
+    {
+     "t": 0,
+     "x": -0.9,
+     "z": -0.6,
+     "yaw": 8
+    },
+    {
+     "t": 2,
+     "x": 0.9,
+     "z": 0.4,
+     "yaw": -8,
+     "ease": "ease_in_out"
+    }
+   ],
+   "characters": [
+    {
+     "rig": "assets/characters/bibo",
+     "pos": [
+      0,
+      4.2
+     ],
+     "height": 1.7,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "neutral"
+      },
+      {
+       "t": 0.5,
+       "name": "happy"
+      }
+     ],
+     "bones": {
+      "arm_R": [
+       {
+        "t": 0,
+        "rot": 0
+       },
+       {
+        "t": 0.5,
+        "rot": 0
+       },
+       {
+        "t": 0.9,
+        "rot": -110,
+        "ease": "back_out"
+       },
+       {
+        "t": 1.6,
+        "rot": -90
+       },
+       {
+        "t": 2,
+        "rot": 0,
+        "ease": "ease_in_out"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "world": "park",
+   "duration": 2.0,
+   "camera": [
+    {
+     "t": 0,
+     "x": -0.9,
+     "z": -0.6,
+     "yaw": 8
+    },
+    {
+     "t": 2,
+     "x": 0.9,
+     "z": 0.4,
+     "yaw": -8,
+     "ease": "ease_in_out"
+    }
+   ],
+   "characters": [
+    {
+     "rig": "assets/characters/bibo",
+     "pos": [
+      0,
+      4.2
+     ],
+     "height": 1.7,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "neutral"
+      },
+      {
+       "t": 0.5,
+       "name": "happy"
+      }
+     ],
+     "bones": {
+      "arm_R": [
+       {
+        "t": 0,
+        "rot": 0
+       },
+       {
+        "t": 0.5,
+        "rot": 0
+       },
+       {
+        "t": 0.9,
+        "rot": -110,
+        "ease": "back_out"
+       },
+       {
+        "t": 1.6,
+        "rot": -90
+       },
+       {
+        "t": 2,
+        "rot": 0,
+        "ease": "ease_in_out"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "world": "space",
+   "duration": 2.0,
+   "camera": [
+    {
+     "t": 0,
+     "x": -0.9,
+     "z": -0.6,
+     "yaw": 8
+    },
+    {
+     "t": 2,
+     "x": 0.9,
+     "z": 0.4,
+     "yaw": -8,
+     "ease": "ease_in_out"
+    }
+   ],
+   "characters": [
+    {
+     "rig": "assets/characters/bibo",
+     "pos": [
+      0,
+      4.2
+     ],
+     "height": 1.7,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "neutral"
+      },
+      {
+       "t": 0.5,
+       "name": "surprised"
+      }
+     ],
+     "bones": {
+      "arm_R": [
+       {
+        "t": 0,
+        "rot": 0
+       },
+       {
+        "t": 0.5,
+        "rot": 0
+       },
+       {
+        "t": 0.9,
+        "rot": -110,
+        "ease": "back_out"
+       },
+       {
+        "t": 1.6,
+        "rot": -90
+       },
+       {
+        "t": 2,
+        "rot": 0,
+        "ease": "ease_in_out"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

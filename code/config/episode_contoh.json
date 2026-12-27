@@ -1,0 +1,573 @@
+{
+ "project": {
+  "width": 1440,
+  "height": 2560,
+  "fps": 30,
+  "audio": null,
+  "vignette": 0.14,
+  "grain": 2
+ },
+ "shots": [
+  {
+   "world": "classroom",
+   "duration": 3.2,
+   "camera": [
+    {
+     "t": 0,
+     "x": -0.25,
+     "yaw": 3,
+     "lens": 1.85,
+     "y": 1.4
+    },
+    {
+     "t": 3.2,
+     "x": 0.1,
+     "z": 0.35,
+     "yaw": -2,
+     "ease": "ease_in_out",
+     "lens": 1.85,
+     "y": 1.4
+    }
+   ],
+   "characters": [
+    {
+     "rig": "assets/characters/bibo",
+     "pos": [
+      0,
+      3.8
+     ],
+     "height": 2.0,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "happy"
+      }
+     ],
+     "talk": [
+      [
+       0.3,
+       2.6
+      ]
+     ],
+     "bones": {
+      "arm_R": [
+       {
+        "t": 0,
+        "rot": 0
+       },
+       {
+        "t": 0.3,
+        "rot": -115,
+        "ease": "back_out"
+       },
+       {
+        "t": 0.6,
+        "rot": -85,
+        "ease": "ease_in_out"
+       },
+       {
+        "t": 0.9,
+        "rot": -118,
+        "ease": "ease_in_out"
+       },
+       {
+        "t": 1.4,
+        "rot": 0,
+        "ease": "ease_in_out"
+       }
+      ]
+     }
+    }
+   ],
+   "captions": [
+    {
+     "t0": 0.3,
+     "t1": 1.5,
+     "text": "Aku sudah belajar"
+    },
+    {
+     "t0": 1.5,
+     "t1": 2.9,
+     "text": "semalaman penuh!"
+    }
+   ]
+  },
+  {
+   "world": "classroom",
+   "duration": 2.8,
+   "transition": "whip",
+   "camera": [
+    {
+     "t": 0,
+     "x": 0,
+     "lens": 1.85,
+     "y": 1.4
+    },
+    {
+     "t": 2.8,
+     "z": 0.25,
+     "ease": "ease_in_out",
+     "lens": 1.85,
+     "y": 1.4
+    }
+   ],
+   "characters": [
+    {
+     "rig": "assets/characters/pakroti",
+     "pos": [
+      0,
+      3.8
+     ],
+     "height": 2.0,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "neutral"
+      },
+      {
+       "t": 1.7,
+       "name": "smug"
+      }
+     ],
+     "talk": [
+      [
+       0.3,
+       2.3
+      ]
+     ]
+    }
+   ],
+   "captions": [
+    {
+     "t0": 0.3,
+     "t1": 1.5,
+     "text": "Bagus. Hari ini"
+    },
+    {
+     "t0": 1.5,
+     "t1": 2.6,
+     "text": "ulangan olahraga."
+    }
+   ]
+  },
+  {
+   "world": "classroom",
+   "duration": 2.4,
+   "camera": [
+    {
+     "t": 0,
+     "z": 0.1,
+     "y": 1.45,
+     "lens": 1.85
+    },
+    {
+     "t": 1.0,
+     "z": 0.1,
+     "y": 1.45,
+     "lens": 1.85
+    },
+    {
+     "t": 1.15,
+     "z": 0.55,
+     "y": 1.45,
+     "ease": "back_out",
+     "lens": 1.85
+    }
+   ],
+   "shake": [
+    {
+     "t": 1.1,
+     "dur": 0.45,
+     "amp": 28
+    }
+   ],
+   "motion_blur": 3,
+   "characters": [
+    {
+     "rig": "assets/characters/bibo",
+     "pos": [
+      0,
+      3.8
+     ],
+     "height": 1.9,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "neutral"
+      },
+      {
+       "t": 1.05,
+       "name": "shock"
+      }
+     ],
+     "fx": [
+      {
+       "t": 1.05,
+       "dur": 1.3,
+       "name": "lines"
+      },
+      {
+       "t": 1.2,
+       "dur": 1.1,
+       "name": "sweat"
+      }
+     ]
+    }
+   ],
+   "captions": [
+    {
+     "t0": 1.1,
+     "t1": 2.3,
+     "text": "OLAHRAGA?!"
+    }
+   ]
+  },
+  {
+   "world": "park",
+   "duration": 3.0,
+   "transition": "iris",
+   "camera": [
+    {
+     "t": 0,
+     "x": -0.2,
+     "lens": 1.55,
+     "y": 1.4
+    },
+    {
+     "t": 3.0,
+     "x": 0.2,
+     "z": 0.3,
+     "ease": "ease_in_out",
+     "lens": 1.55,
+     "y": 1.4
+    }
+   ],
+   "characters": [
+    {
+     "rig": "assets/characters/mochi",
+     "pos": [
+      -0.441,
+      3.9
+     ],
+     "height": 1.9,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "smug"
+      }
+     ],
+     "talk": [
+      [
+       0.3,
+       2.0
+      ]
+     ]
+    },
+    {
+     "rig": "assets/characters/bibo",
+     "pos": [
+      0.441,
+      3.9
+     ],
+     "height": 1.9,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "awkward"
+      },
+      {
+       "t": 2.0,
+       "name": "sad"
+      }
+     ],
+     "fx": [
+      {
+       "t": 0.6,
+       "dur": 1.4,
+       "name": "sweat"
+      }
+     ]
+    }
+   ],
+   "captions": [
+    {
+     "t0": 0.3,
+     "t1": 1.3,
+     "text": "Kamu belajar"
+    },
+    {
+     "t0": 1.3,
+     "t1": 2.5,
+     "text": "buku yang salah."
+    }
+   ]
+  },
+  {
+   "world": "street",
+   "duration": 2.8,
+   "transition": "whip",
+   "camera": [
+    {
+     "t": 0,
+     "z": 0,
+     "lens": 1.85,
+     "y": 1.4
+    },
+    {
+     "t": 2.8,
+     "z": 0.6,
+     "ease": "ease_in_out",
+     "lens": 1.85,
+     "y": 1.4
+    }
+   ],
+   "characters": [
+    {
+     "rig": "assets/characters/tika",
+     "pos": [
+      0,
+      3.8
+     ],
+     "height": 2.0,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "angry"
+      }
+     ],
+     "talk": [
+      [
+       0.3,
+       2.2
+      ]
+     ],
+     "fx": [
+      {
+       "t": 0.2,
+       "dur": 2.4,
+       "name": "anger"
+      }
+     ],
+     "bones": {
+      "arm_L": [
+       {
+        "t": 0,
+        "rot": 0
+       },
+       {
+        "t": 0.35,
+        "rot": 105,
+        "ease": "back_out"
+       }
+      ],
+      "arm_R": [
+       {
+        "t": 0,
+        "rot": 0
+       },
+       {
+        "t": 0.35,
+        "rot": -105,
+        "ease": "back_out"
+       }
+      ]
+     }
+    }
+   ],
+   "captions": [
+    {
+     "t0": 0.3,
+     "t1": 1.4,
+     "text": "Ayo latihan"
+    },
+    {
+     "t0": 1.4,
+     "t1": 2.6,
+     "text": "SEKARANG!"
+    }
+   ]
+  },
+  {
+   "world": "park",
+   "duration": 3.0,
+   "transition": "zoom",
+   "camera": [
+    {
+     "t": 0,
+     "z": 0.1,
+     "lens": 1.85,
+     "y": 1.4
+    },
+    {
+     "t": 3.0,
+     "z": 0.2,
+     "ease": "ease_in_out",
+     "lens": 1.85,
+     "y": 1.4
+    }
+   ],
+   "motion_blur": 2,
+   "characters": [
+    {
+     "rig": "assets/characters/bibo",
+     "pos": [
+      0,
+      3.8
+     ],
+     "height": 2.0,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "crying"
+      },
+      {
+       "t": 1.9,
+       "name": "surprised"
+      }
+     ],
+     "move": [
+      {
+       "t": 0,
+       "lift": 0.0,
+       "squash": 1
+      },
+      {
+       "t": 0.3,
+       "squash": 0.78,
+       "ease": "ease_out"
+      },
+      {
+       "t": 0.5,
+       "lift": 60.0,
+       "squash": 1.15,
+       "ease": "ease_out"
+      },
+      {
+       "t": 0.75,
+       "lift": 156.0,
+       "squash": 1,
+       "ease": "ease_out"
+      },
+      {
+       "t": 1.1,
+       "lift": 0.0,
+       "squash": 1.12,
+       "ease": "ease_in"
+      },
+      {
+       "t": 1.25,
+       "squash": 0.75,
+       "ease": "ease_out"
+      },
+      {
+       "t": 1.6,
+       "squash": 1,
+       "ease": "back_out"
+      }
+     ]
+    }
+   ],
+   "captions": [
+    {
+     "t0": 0.2,
+     "t1": 1.6,
+     "text": "Kakiku menyerah..."
+    }
+   ]
+  },
+  {
+   "world": "bedroom",
+   "duration": 3.2,
+   "transition": "fade",
+   "camera": [
+    {
+     "t": 0,
+     "x": 0.15,
+     "lens": 1.55,
+     "y": 1.4
+    },
+    {
+     "t": 3.2,
+     "x": -0.15,
+     "z": 0.35,
+     "ease": "ease_in_out",
+     "lens": 1.55,
+     "y": 1.4
+    }
+   ],
+   "grade": [
+    1.0,
+    0.93,
+    1.04
+   ],
+   "characters": [
+    {
+     "rig": "assets/characters/mochi",
+     "pos": [
+      -0.441,
+      3.9
+     ],
+     "height": 1.9,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "neutral"
+      },
+      {
+       "t": 1.8,
+       "name": "laughing"
+      }
+     ],
+     "talk": [
+      [
+       0.3,
+       1.6
+      ]
+     ]
+    },
+    {
+     "rig": "assets/characters/bibo",
+     "pos": [
+      0.441,
+      3.9
+     ],
+     "height": 1.9,
+     "expressions": [
+      {
+       "t": 0,
+       "name": "happy"
+      },
+      {
+       "t": 1.8,
+       "name": "awkward"
+      }
+     ],
+     "fx": [
+      {
+       "t": 0.2,
+       "dur": 1.4,
+       "name": "sparkle"
+      },
+      {
+       "t": 1.9,
+       "dur": 1.2,
+       "name": "question"
+      }
+     ]
+    }
+   ],
+   "captions": [
+    {
+     "t0": 0.3,
+     "t1": 1.6,
+     "text": "Ulangannya diundur."
+    },
+    {
+     "t0": 1.8,
+     "t1": 3.1,
+     "text": "Jadi besok: renang."
+    }
+   ]
+  }
+ ]
+}

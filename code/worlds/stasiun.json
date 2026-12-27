@@ -1,0 +1,59 @@
+{
+ "kata_kunci": "stasiun|kereta|peron|rel",
+ "waktu": "malam",
+ "langit": "malam",
+ "tanah": "basah_aspal",
+ "pantulan": 0.3,
+ "cuaca": "hujan",
+ "warna_tokoh": [
+  0.92,
+  0.93,
+  1.0
+ ],
+ "warna_tepi": [
+  255,
+  196,
+  110
+ ],
+ "terang": 0.5,
+ "benda": [
+  {
+   "jenis": "kejauhan",
+   "tipe": "kota",
+   "z": 28
+  },
+  {
+   "jenis": "rel",
+   "x": 1.15
+  },
+  {
+   "jenis": "peron",
+   "x": -1.9,
+   "jadwal": "KERETA MALAM"
+  },
+  {
+   "jenis": "lokomotif",
+   "pos": [
+    1.15,
+    11.5
+   ]
+  },
+  {
+   "jenis": "tiang",
+   "x": 3.2,
+   "z": [
+    7,
+    13,
+    20
+   ]
+  },
+  {
+   "jenis": "semak",
+   "x": 2.6,
+   "z": [
+    4,
+    16
+   ]
+  }
+ ]
+}

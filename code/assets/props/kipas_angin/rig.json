@@ -1,0 +1,72 @@
+{
+ "bones": {
+  "root": {
+   "parent": null,
+   "pivot": [
+    512,
+    905
+   ]
+  },
+  "kepala": {
+   "parent": "root",
+   "pivot": [
+    512,
+    330
+   ]
+  },
+  "baling": {
+   "parent": "kepala",
+   "pivot": [
+    512,
+    330
+   ]
+  }
+ },
+ "layers": [
+  [
+   "kaki",
+   "root"
+  ],
+  [
+   "tiang",
+   "root"
+  ],
+  [
+   "belakang",
+   "kepala"
+  ],
+  [
+   "kabur",
+   "kepala"
+  ],
+  [
+   "baling",
+   "baling"
+  ],
+  [
+   "jaring",
+   "kepala"
+  ]
+ ],
+ "gerak": {
+  "baling": {
+   "jenis": "putar",
+   "kecepatan": 1130
+  },
+  "kepala": {
+   "jenis": "geleng",
+   "amp": 42,
+   "frekuensi": 0.22,
+   "geser": 46
+  }
+ },
+ "feet": [
+  512,
+  950
+ ],
+ "tinggi_px": 860,
+ "mati": {
+  "kabur": null,
+  "baling": "diam"
+ }
+}

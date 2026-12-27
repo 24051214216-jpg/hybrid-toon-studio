@@ -1,0 +1,13 @@
+[ruang tamu]
+Kipas angin menyala di pojok ruangan.
+DUL (cemas): Panas banget hari ini...
+TARI (senang, berjalan): Aku bawa es teh!
+
+[jalan]
+Motor datang dan berhenti di pinggir jalan.
+BAYU (senang, melambai): Ayo naik, Galih!
+GALIH (kaget): Motor siapa itu?!
+
+[pasar malam]
+KIKI (tertawa, melompat): Hahaha, seru banget!
+MBOK SARI (marah, berjalan): Kiki! Jangan lari-lari!

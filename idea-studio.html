@@ -1,0 +1,14 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Toon Idea Studio</title>
+<style>:root{--bg:#fff6e8;--fg:#35222f;--card:#fff}@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#231a2a;--fg:#f6ecf4;--card:#33263c}}
+body{font:16px system-ui,sans-serif;background:var(--bg);color:var(--fg);max-width:640px;margin:auto;padding:20px}select,button,textarea{font:inherit;width:100%;box-sizing:border-box;padding:10px;margin:4px 0 12px;border-radius:10px;border:2px solid #e8904a;background:var(--card);color:var(--fg)}button{cursor:pointer;font-weight:700}textarea{height:200px}</style></head><body>
+<h1>Toon Idea Studio</h1>
+<label>Karakter<select id="c"><option>Bibo</option><option>Mochi</option><option>Tika</option><option>Pak Roti</option><option>Dul</option><option>Mbok Sari</option><option>Kiki</option><option>Jarot</option><option>Bayu</option><option>Tari</option><option>Galih</option><option>karakter acak</option></select></label>
+<label>Genre<select id="g"><option>komedi sekolah</option><option>komedi rumah</option><option>petualangan konyol</option><option>fakta unik yang dikomedikan</option></select></label>
+<label>Durasi<select id="d"><option>30</option><option selected>45</option><option>60</option></select></label>
+<button id="b">Buat ide acak</button><textarea id="o"></textarea>
+<script>
+const goal=["ingin jadi juara kelas","harus menyembunyikan vas pecah","mau memasak sarapan kejutan","ingin terlihat keren","mencari remote yang hilang","ikut lomba tanpa latihan"];
+const snag=["ternyata jadwalnya salah hari","bantuannya malah memperburuk","semua orang sudah tahu","benda itu bisa bicara","gurunya ikut terlibat","ia lupa satu hal paling penting"];
+const pick=a=>a[Math.random()*a.length|0];
+b.onclick=()=>o.value=`Gunakan skill Hybrid Toon Studio. Buat Short ${d.value} detik, ${g.value}, dengan ${c.value}. Ide: ${c.value} ${pick(goal)}, tetapi ${pick(snag)}. Tampilkan naskah dulu untuk saya setujui.`;
+</script></body></html>

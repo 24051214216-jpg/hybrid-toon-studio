@@ -1,0 +1,94 @@
+{
+ "bones": {
+  "root": {
+   "parent": null,
+   "pivot": [
+    512,
+    902
+   ]
+  },
+  "badan": {
+   "parent": "root",
+   "pivot": [
+    512,
+    700
+   ]
+  },
+  "roda_depan": {
+   "parent": "root",
+   "pivot": [
+    245,
+    770
+   ]
+  },
+  "roda_belakang": {
+   "parent": "root",
+   "pivot": [
+    775,
+    770
+   ]
+  }
+ },
+ "layers": [
+  [
+   "knalpot",
+   "badan"
+  ],
+  [
+   "roda_depan",
+   "roda_depan"
+  ],
+  [
+   "roda_belakang",
+   "roda_belakang"
+  ],
+  [
+   "lengan",
+   "badan"
+  ],
+  [
+   "mesin",
+   "badan"
+  ],
+  [
+   "garpu",
+   "badan"
+  ],
+  [
+   "bodi",
+   "badan"
+  ],
+  [
+   "stang",
+   "badan"
+  ]
+ ],
+ "gerak": {
+  "badan": {
+   "jenis": "getar",
+   "amp": 3.5,
+   "frekuensi": 13
+  },
+  "roda_depan": {
+   "jenis": "roda",
+   "radius": 132
+  },
+  "roda_belakang": {
+   "jenis": "roda",
+   "radius": 132
+  }
+ },
+ "feet": [
+  512,
+  902
+ ],
+ "tinggi_px": 610,
+ "asap": [
+  890,
+  730
+ ],
+ "lampu": [
+  262,
+  432
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "kata_kunci": "bulan|luar angkasa|angkasa|alien|planet",
+ "waktu": "malam",
+ "langit": "angkasa",
+ "tanah": "bulan",
+ "cuaca": null,
+ "warna_tokoh": [
+  0.95,
+  0.95,
+  1.0
+ ],
+ "warna_tepi": [
+  170,
+  200,
+  255
+ ],
+ "terang": 0.2,
+ "isi_cahaya": 50,
+ "benda": [
+  {
+   "jenis": "bintang"
+  },
+  {
+   "jenis": "bumi"
+  },
+  {
+   "jenis": "batuan"
+  },
+  {
+   "jenis": "kios",
+   "pos": [
+    0.5,
+    7.2
+   ],
+   "teks": "KOPI ORBIT"
+  },
+  {
+   "jenis": "papan",
+   "teks": "BUKA|24 JAM",
+   "pos": [
+    0.5,
+    7.7
+   ],
+   "y": 3.05,
+   "lebar": 2.0,
+   "lampu": true
+  },
+  {
+   "jenis": "ufo",
+   "pos": [
+    -3.1,
+    11
+   ]
+  },
+  {
+   "jenis": "lampu_gantung",
+   "z": [
+    8.6
+   ],
+   "y": 3.0,
+   "width": 3.0
+  }
+ ]
+}
