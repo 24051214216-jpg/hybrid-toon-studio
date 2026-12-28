@@ -1,0 +1,129 @@
+{
+ "canvas": 1024,
+ "feet": [
+  512,
+  940
+ ],
+ "keep_order": true,
+ "blink": [],
+ "bones": {
+  "root": {
+   "parent": null,
+   "pivot": [
+    512,
+    940
+   ]
+  },
+  "torso": {
+   "parent": "root",
+   "pivot": [
+    512,
+    940
+   ]
+  },
+  "head": {
+   "parent": "torso",
+   "pivot": [
+    421,
+    766
+   ]
+  }
+ },
+ "layers": [
+  [
+   "body",
+   "torso"
+  ],
+  [
+   "head_{mouth}",
+   "head"
+  ]
+ ],
+ "expressions": {
+  "neutral": {
+   "eyes": "none",
+   "brows": "none",
+   "mouth": "netral"
+  },
+  "happy": {
+   "eyes": "none",
+   "brows": "none",
+   "mouth": "senang"
+  },
+  "laughing": {
+   "eyes": "none",
+   "brows": "none",
+   "mouth": "senang"
+  },
+  "sad": {
+   "eyes": "none",
+   "brows": "none",
+   "mouth": "malas"
+  },
+  "crying": {
+   "eyes": "none",
+   "brows": "none",
+   "mouth": "malas"
+  },
+  "angry": {
+   "eyes": "none",
+   "brows": "none",
+   "mouth": "marah"
+  },
+  "surprised": {
+   "eyes": "none",
+   "brows": "none",
+   "mouth": "kaget"
+  },
+  "shock": {
+   "eyes": "none",
+   "brows": "none",
+   "mouth": "kaget"
+  },
+  "awkward": {
+   "eyes": "none",
+   "brows": "none",
+   "mouth": "netral"
+  },
+  "smug": {
+   "eyes": "none",
+   "brows": "none",
+   "mouth": "malas"
+  },
+  "netral": {
+   "eyes": "none",
+   "brows": "none",
+   "mouth": "netral"
+  },
+  "senang": {
+   "eyes": "none",
+   "brows": "none",
+   "mouth": "senang"
+  },
+  "malas": {
+   "eyes": "none",
+   "brows": "none",
+   "mouth": "malas"
+  },
+  "marah": {
+   "eyes": "none",
+   "brows": "none",
+   "mouth": "marah"
+  },
+  "kaget": {
+   "eyes": "none",
+   "brows": "none",
+   "mouth": "kaget"
+  },
+  "mengunyah": {
+   "eyes": "none",
+   "brows": "none",
+   "mouth": "mengunyah"
+  },
+  "tidur": {
+   "eyes": "none",
+   "brows": "none",
+   "mouth": "tidur"
+  }
+ }
+}

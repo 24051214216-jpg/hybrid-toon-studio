@@ -1,0 +1,16 @@
+{
+  "name": "toon-studio-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Toon Studio 3D — film animasi 9:16 dari naskah (WebGL2 + Chrome headless + FFmpeg)",
+  "scripts": {
+    "toolchain": "node -e \"import('./scripts/toon-env.mjs').then(m=>console.log(m.toolchainReport()))\"",
+    "naskah:check": "node tools/naskah-ke-timeline.mjs examples/naskah-contoh-singkat.md --check",
+    "naskah:timeline": "node tools/naskah-ke-timeline.mjs examples/naskah-contoh-singkat.md -o src/finale/script.js",
+    "audio": "node tools/make-timeline-audio.mjs",
+    "build": "node scripts/build-finale.mjs",
+    "probe": "node scripts/render-finale.mjs probe --step 0.5",
+    "check": "node scripts/check-finale.mjs"
+  }
+}

@@ -1,0 +1,148 @@
+{
+ "canvas": 1024,
+ "feet": [
+  512,
+  940
+ ],
+ "bones": {
+  "root": {
+   "parent": null,
+   "pivot": [
+    512,
+    940
+   ]
+  },
+  "leg_L": {
+   "parent": "root",
+   "pivot": [
+    462,
+    780
+   ]
+  },
+  "leg_R": {
+   "parent": "root",
+   "pivot": [
+    562,
+    780
+   ]
+  },
+  "torso": {
+   "parent": "root",
+   "pivot": [
+    512,
+    800
+   ]
+  },
+  "arm_L": {
+   "parent": "torso",
+   "pivot": [
+    420,
+    645
+   ]
+  },
+  "arm_R": {
+   "parent": "torso",
+   "pivot": [
+    604,
+    645
+   ]
+  },
+  "head": {
+   "parent": "torso",
+   "pivot": [
+    512,
+    600
+   ]
+  }
+ },
+ "layers": [
+  [
+   "leg_L",
+   "leg_L"
+  ],
+  [
+   "leg_R",
+   "leg_R"
+  ],
+  [
+   "arm_L",
+   "arm_L"
+  ],
+  [
+   "arm_R",
+   "arm_R"
+  ],
+  [
+   "body",
+   "torso"
+  ],
+  [
+   "head",
+   "head"
+  ],
+  [
+   "eyes_{eyes}",
+   "head"
+  ],
+  [
+   "brows_{brows}",
+   "head"
+  ],
+  [
+   "mouth_{mouth}",
+   "head"
+  ]
+ ],
+ "expressions": {
+  "neutral": {
+   "eyes": "open",
+   "brows": "neutral",
+   "mouth": "neutral"
+  },
+  "happy": {
+   "eyes": "happy",
+   "brows": "happy",
+   "mouth": "happy"
+  },
+  "sad": {
+   "eyes": "open",
+   "brows": "sad",
+   "mouth": "sad"
+  },
+  "angry": {
+   "eyes": "open",
+   "brows": "angry",
+   "mouth": "angry"
+  },
+  "surprised": {
+   "eyes": "wide",
+   "brows": "surprised",
+   "mouth": "surprised"
+  },
+  "laughing": {
+   "eyes": "squeeze",
+   "brows": "happy",
+   "mouth": "laugh"
+  },
+  "crying": {
+   "eyes": "teary",
+   "brows": "sad",
+   "mouth": "scream"
+  },
+  "awkward": {
+   "eyes": "side",
+   "brows": "sad",
+   "mouth": "wavy"
+  },
+  "smug": {
+   "eyes": "half",
+   "brows": "smug",
+   "mouth": "smirk"
+  },
+  "shock": {
+   "eyes": "shock",
+   "brows": "surprised",
+   "mouth": "scream"
+  }
+ }
+}

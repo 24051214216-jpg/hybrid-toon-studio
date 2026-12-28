@@ -1,0 +1,316 @@
+{
+ "canvas": 1024,
+ "feet": [
+  512,
+  940
+ ],
+ "keep_order": true,
+ "blink": [
+  "neutral",
+  "senyum",
+  "angry",
+  "teriak",
+  "sad",
+  "surprised",
+  "shock",
+  "takut",
+  "cemas",
+  "awkward",
+  "malu",
+  "berpikir",
+  "terpesona"
+ ],
+ "bones": {
+  "root": {
+   "parent": null,
+   "pivot": [
+    512,
+    940
+   ]
+  },
+  "torso": {
+   "parent": "root",
+   "pivot": [
+    512,
+    722
+   ]
+  },
+  "head": {
+   "parent": "torso",
+   "pivot": [
+    512,
+    535
+   ]
+  },
+  "leg_L": {
+   "parent": "root",
+   "pivot": [
+    475,
+    722
+   ]
+  },
+  "shin_L": {
+   "parent": "leg_L",
+   "pivot": [
+    467,
+    823
+   ]
+  },
+  "arm_L": {
+   "parent": "torso",
+   "pivot": [
+    453,
+    562
+   ]
+  },
+  "forearm_L": {
+   "parent": "arm_L",
+   "pivot": [
+    415,
+    629
+   ]
+  },
+  "leg_R": {
+   "parent": "root",
+   "pivot": [
+    549,
+    722
+   ]
+  },
+  "shin_R": {
+   "parent": "leg_R",
+   "pivot": [
+    557,
+    823
+   ]
+  },
+  "arm_R": {
+   "parent": "torso",
+   "pivot": [
+    571,
+    562
+   ]
+  },
+  "forearm_R": {
+   "parent": "arm_R",
+   "pivot": [
+    609,
+    629
+   ]
+  }
+ },
+ "layers": [
+  [
+   "leg_L",
+   "leg_L"
+  ],
+  [
+   "shin_L",
+   "shin_L"
+  ],
+  [
+   "leg_R",
+   "leg_R"
+  ],
+  [
+   "shin_R",
+   "shin_R"
+  ],
+  [
+   "body",
+   "torso"
+  ],
+  [
+   "arm_L",
+   "arm_L"
+  ],
+  [
+   "arm_R",
+   "arm_R"
+  ],
+  [
+   "head",
+   "head"
+  ],
+  [
+   "mark_{mark}",
+   "head"
+  ],
+  [
+   "eyes_{eyes}",
+   "head"
+  ],
+  [
+   "brows_{brows}",
+   "head"
+  ],
+  [
+   "mouth_{mouth}",
+   "head"
+  ],
+  [
+   "nose",
+   "head"
+  ],
+  [
+   "forearm_L",
+   "forearm_L"
+  ],
+  [
+   "forearm_R",
+   "forearm_R"
+  ]
+ ],
+ "expressions": {
+  "neutral": {
+   "eyes": "neutral",
+   "brows": "neutral",
+   "mouth": "neutral",
+   "mark": "none"
+  },
+  "senyum": {
+   "eyes": "senyum",
+   "brows": "senyum",
+   "mouth": "senyum",
+   "mark": "none"
+  },
+  "happy": {
+   "eyes": "happy",
+   "brows": "happy",
+   "mouth": "happy",
+   "mark": "none"
+  },
+  "laughing": {
+   "eyes": "laughing",
+   "brows": "laughing",
+   "mouth": "laughing",
+   "mark": "laughing"
+  },
+  "angry": {
+   "eyes": "angry",
+   "brows": "angry",
+   "mouth": "angry",
+   "mark": "angry"
+  },
+  "teriak": {
+   "eyes": "teriak",
+   "brows": "teriak",
+   "mouth": "teriak",
+   "mark": "none"
+  },
+  "sad": {
+   "eyes": "sad",
+   "brows": "sad",
+   "mouth": "sad",
+   "mark": "none"
+  },
+  "crying": {
+   "eyes": "crying",
+   "brows": "crying",
+   "mouth": "crying",
+   "mark": "none"
+  },
+  "surprised": {
+   "eyes": "surprised",
+   "brows": "surprised",
+   "mouth": "surprised",
+   "mark": "none"
+  },
+  "shock": {
+   "eyes": "shock",
+   "brows": "shock",
+   "mouth": "shock",
+   "mark": "shock"
+  },
+  "takut": {
+   "eyes": "takut",
+   "brows": "takut",
+   "mouth": "takut",
+   "mark": "takut"
+  },
+  "cemas": {
+   "eyes": "cemas",
+   "brows": "cemas",
+   "mouth": "cemas",
+   "mark": "cemas"
+  },
+  "awkward": {
+   "eyes": "awkward",
+   "brows": "awkward",
+   "mouth": "awkward",
+   "mark": "awkward"
+  },
+  "malu": {
+   "eyes": "malu",
+   "brows": "malu",
+   "mouth": "malu",
+   "mark": "malu"
+  },
+  "kecewa": {
+   "eyes": "kecewa",
+   "brows": "kecewa",
+   "mouth": "kecewa",
+   "mark": "none"
+  },
+  "lega": {
+   "eyes": "lega",
+   "brows": "lega",
+   "mouth": "lega",
+   "mark": "none"
+  },
+  "ngambek": {
+   "eyes": "ngambek",
+   "brows": "ngambek",
+   "mouth": "ngambek",
+   "mark": "none"
+  },
+  "berpikir": {
+   "eyes": "berpikir",
+   "brows": "berpikir",
+   "mouth": "berpikir",
+   "mark": "none"
+  },
+  "curiga": {
+   "eyes": "curiga",
+   "brows": "curiga",
+   "mouth": "curiga",
+   "mark": "none"
+  },
+  "smug": {
+   "eyes": "smug",
+   "brows": "smug",
+   "mouth": "smug",
+   "mark": "none"
+  },
+  "terpesona": {
+   "eyes": "terpesona",
+   "brows": "terpesona",
+   "mouth": "terpesona",
+   "mark": "terpesona"
+  },
+  "jatuh_cinta": {
+   "eyes": "jatuh_cinta",
+   "brows": "jatuh_cinta",
+   "mouth": "jatuh_cinta",
+   "mark": "none"
+  },
+  "ngantuk": {
+   "eyes": "ngantuk",
+   "brows": "ngantuk",
+   "mouth": "ngantuk",
+   "mark": "none"
+  },
+  "pusing": {
+   "eyes": "pusing",
+   "brows": "pusing",
+   "mouth": "pusing",
+   "mark": "none"
+  },
+  "ko": {
+   "eyes": "ko",
+   "brows": "ko",
+   "mouth": "ko",
+   "mark": "none"
+  }
+ }
+}
