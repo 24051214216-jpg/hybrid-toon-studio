@@ -20,16 +20,23 @@ Path tool bisa dioverride lewat env `FFMPEG_PATH`, `FFPROBE_PATH`, `CHROME_PATH`
 node -e "import('./scripts/toon-env.mjs').then(m=>console.log(m.toolchainReport()))"
 
 # 1. tulis / siapkan naskah (lihat references/format-naskah.md & templates/naskah-template.md)
-#    contoh siap pakai:
-node tools/naskah-ke-timeline.mjs examples/naskah-contoh-singkat.md --check
+#    paling mudah: mode tanpa waktu — cukup urutan event per shot, contohnya:
+node tools/naskah-ke-timeline.mjs examples/naskah-mini-contoh.md --check
 
 # 2. satu perintah: naskah -> script.js -> audio -> probe -> stills/proofsheet/debug -> MP4 -> sheet -> check
-node scripts/build-finale.mjs --naskah examples/naskah-contoh-singkat.md --out out/contoh-sate-level-5-9x16.mp4
+node scripts/build-finale.mjs --naskah examples/naskah-mini-contoh.md --out out/es-campur-9x16.mp4
 ```
 
-Hasil uji mode generik ("SATE LEVEL 5", 4 shot, 12,8 dtk, 384 frame) ada di `out/`:
-`contoh-sate-level-5-9x16.mp4` (30,95 MB, h264 High 1080×1920 30/1 + AAC 44,1 kHz stereo;
-loudness mean −19,7 dB / peak −0,3 dB; dekode penuh bersih; `check-finale` SEMUA CEK LULUS),
+Tidak perlu menulis kamera, suasana, atau preset: sutradara generik otomatis memilih 8 pola kamera
+(`lebar/sedang/dekat/rendah/tinggi/aksi/detail/penutup`) yang membidik pembicara tiap shot, mood
+(`tenang/hangat/tegang/heboh/sedih/lucu`) dari isi shot untuk warna cahaya/kabut/guncangan, serta
+ekspresi & gestur dari nada dialog. Opsional untuk mengarahkan: `gaya: komedi|lucu|hangat|aksi|horor|misteri|drama`
+di header, `- kamera | dekat`, dan `- suasana | tegang` di dalam shot. Semua waktu juga boleh dihapus —
+`prompt`, `dialog`, `stempel`, `kilat` tanpa angka waktu akan dijadwalkan otomatis.
+
+Hasil uji mode generik ("SATE LEVEL 5", 4 shot, 15 dtk, 450 frame) ada di `out/`:
+`contoh-sate-level-5-9x16.mp4` (43,10 MB, h264 High 1080×1920 30/1 + AAC 44,1 kHz stereo;
+loudness mean −19,9 dB / peak 0,0 dB; dekode penuh bersih; `check-finale` SEMUA CEK LULUS),
 `contoh-sate-stills/` (4 still), `contoh-sate-level-5-9x16-proofsheet.jpg` (12 panel 11 fitur),
 `contoh-sate-level-5-9x16-sheet.jpg`. Salin naskah contoh lalu ubah judul, shot, dialog, dan stempel
 untuk cerita sendiri.
@@ -56,7 +63,7 @@ Regenerasi timeline JAMU dari naskahnya:
 | `SKILL.md`, `skill/` | Skill OpenCode universal + referensi/template/contoh. |
 | `references/format-naskah.md` | Spesifikasi lengkap format naskah. |
 | `templates/naskah-template.md` | Kerangka naskah siap isi. |
-| `examples/` | `naskah-contoh-singkat.md` (generik), `naskah-jamu-level-5.md` (preset JAMU). |
+| `examples/` | `naskah-contoh-singkat.md` (generik ber-waktu), `naskah-mini-contoh.md` (tanpa angka waktu), `naskah-jamu-level-5.md` (preset JAMU). |
 | `tools/naskah-ke-timeline.mjs` | Parser + validator + emitter naskah → `src/finale/script.js`. |
 | `tools/make-timeline-audio.mjs` | Sintesis soundtrack generik dari timeline (44,1 kHz stereo 16-bit). |
 | `tools/make-finale-audio.mjs` | Sintesis soundtrack khusus preset JAMU. |
@@ -72,11 +79,13 @@ Regenerasi timeline JAMU dari naskahnya:
 
 ## Mode generik vs preset JAMU
 
-- **Generik** (`META.preset` kosong): `film.js` → `filmAtGeneric(t)` (6 pola kamera berbasis shot,
-  penempatan pemain di panggung, ekspresi/pose generik, partikel uap/bara/percikan, flash & guncangan);
-  `ui.js` → kartu judul/akhir dari `META` (judul, subjudul, tagline, daftar pemain, detik), prompt bar,
-  caption karaoke, stempel, gauge label `META.gauge` (default `ENERGI`); audio dari
-  `make-timeline-audio.mjs`; overlay `drawTitleCardGeneric` + `drawEndCardGeneric`.
+- **Generik** (`META.preset` kosong): `film.js` → `filmAtGeneric(t)` (8 pola kamera yang membidik
+  pembicara tiap shot + pemilihan otomatis dari stempel/kilat/panjang dialog, `gaya`/`suasana`/nada
+  dialog untuk warna cahaya-kabut-guncangan-ekspresi-gestur, penempatan pemain di panggung, partikel
+  uap/bara/percikan, flash & guncangan); `ui.js` → kartu judul/akhir dari `META` (judul, subjudul,
+  tagline, daftar pemain, detik), prompt bar, caption karaoke, stempel, gauge label `META.gauge`
+  (default `ENERGI`); audio dari `make-timeline-audio.mjs`; overlay `drawTitleCardGeneric` +
+  `drawEndCardGeneric` (kartu akhir adaptif agar dialog shot terakhir tidak tertutup).
   Semua fungsi murni `t` (deterministik).
 - **Preset `jamu`**: jalur kode JAMU asli dipertahankan (`IS_JAMU`): kamera per shot, akting 11 tokoh,
   gelas jamu, gauge `PEDAS`, pill Jarot, kartu judul/akhir JAMU, audio `make-finale-audio.mjs`.
@@ -85,6 +94,8 @@ Regenerasi timeline JAMU dari naskahnya:
 
 - Video JAMU final (121,8 MB) tidak di-commit karena melebihi batas 100 MB GitHub tanpa Git LFS;
   render ulang dengan perintah di atas. Bukti ringan `bukti-11-fitur.jpg` dan `jamu-sheet.jpg` disertakan.
-- Sutradara generik sengaja sederhana (kamera 6 pola, ekspresi generik) dan memakai satu dunia
-  panggung untuk semua cerita; preset JAMU tetap yang paling detail koreografinya.
+- Sutradara generik sudah otomatis (8 pola kamera, 7 gaya, 7 suasana, ekspresi/gestur dari nada
+  dialog) tetapi tetap memakai satu dunia panggung untuk semua cerita; preset JAMU tetap yang paling
+  detail koreografinya (gerobak, terbang, kambing Jarot, gelas jamu). Pengguna tidak perlu membuat
+  dari nol: cukup cerita/prosa atau isi template; agent menulis naskah lalu `build-finale.mjs`.
 - Tanpa TTS/voice-over: dialog = caption karaoke + blip audio prosedural.

@@ -287,9 +287,9 @@ Film JAMU LEVEL 5 kini menjadi **preset `jamu`** di dalam alur naskah universal:
   prompt, blip dialog, whoosh cut, stempel/kilat, gong penutup), PRNG ber-seed, durasi = `DURATION`.
 - `scripts/build-finale.mjs` (satu perintah), `scripts/check-finale.mjs` (verifikasi deliverable),
   `scripts/toon-env.mjs` (deteksi ffmpeg/ffprobe/Chrome/Playwright/temp portabel).
-- Bukti uji mode generik: `examples/naskah-contoh-singkat.md` ("SATE LEVEL 5", 4 shot, 12,8 dtk,
-  384 frame) dirender ke `out/contoh-sate-level-5-9x16.mp4` (30,95 MB, h264 High 1080×1920 30/1,
-  AAC 44,1 kHz stereo, loudness mean −19,7 dB / peak −0,3 dB, `check-finale` SEMUA CEK LULUS) +
+- Bukti uji mode generik: `examples/naskah-contoh-singkat.md` ("SATE LEVEL 5", 4 shot, 15 dtk,
+  450 frame) dirender ke `out/contoh-sate-level-5-9x16.mp4` (43,10 MB, h264 High 1080×1920 30/1,
+  AAC 44,1 kHz stereo, loudness mean −19,9 dB / peak 0,0 dB, `check-finale` SEMUA CEK LULUS) +
   `out/contoh-sate-level-5-9x16-stills/` (4 shot), `out/contoh-sate-level-5-9x16-proofsheet.jpg`,
   `out/contoh-sate-level-5-9x16-debug/`, `out/contoh-sate-level-5-9x16-sheet.jpg`.
 - Regresi JAMU setelah perubahan: `probe` 0 page error; still `t=3.4` & `t=12.35` identik hash dengan
@@ -297,3 +297,43 @@ Film JAMU LEVEL 5 kini menjadi **preset `jamu`** di dalam alur naskah universal:
   `examples/naskah-jamu-level-5.md` round-trip identik dengan `script.js` JAMU + `META`.
 - Panduan skill universal: `SKILL.md` global (`~/.config/opencode/skills/toon-studio-3d/`) dan paket
   repo `hybrid-toon-studio/toon-studio-3d/`.
+
+---
+
+## 11. Pembaruan: Naskah Tanpa Waktu + Sutradara Otomatis
+
+Menjawab kebutuhan "pengguna tidak perlu membuat dari nol agar hasilnya mendekati kualitas JAMU":
+
+- **Mode tanpa waktu** di `tools/naskah-ke-timeline.mjs`: `prompt` tanpa `tulis/kirim`, `dialog` tanpa
+  rentang, `stempel` tanpa `t`, `kilat` tanpa `t` → `resolveAutoTiming()` mengisi waktu otomatis
+  berurutan di tiap shot (prompt → dialog → stempel → kilat; kilat menempel ke stempel; shot terakhir
+  menyisakan ruang kartu akhir). Event ber-waktu tetap didukung dan boleh dicampur dalam satu film.
+  Contoh: `examples/naskah-mini-contoh.md` ("ES CAMPUR LEVEL 5", 4 shot, 16,6 dtk, nol angka waktu).
+- **META `gaya`** (`komedi|lucu|hangat|aksi|horor|misteri|drama`) → `STYLE_TABLE`: exposure, ambience,
+  sun, kabut, bloom, realm dasar, kekuatan guncangan, offset FOV, dan bias pilihan kamera.
+- **`- kamera | <jenis>`** per shot (`lebar/sedang/dekat/rendah/tinggi/aksi/detail/penutup` + alias
+  Inggris) → `genericCamPreset()` relatif terhadap posisi **pembicara pertama shot** (atau pemain
+  aktif pertama), bukan koordinat tetap. Tanpa petunjuk, `genericAutoCam()` memilih: shot pertama
+  `lebar`; shot terakhir `penutup` bila tanpa dialog / `dekat|aksi|sedang` bila ada dialog; shot
+  berstempel `big=1` atau kilat `amp ≥ 0,45` → `aksi`; satu dialog ≤ 4 kata → `dekat`; sisanya pola
+  gaya + `rendah` (tegang), `dekat` (sedih), `tinggi` tiap shot ke-4.
+- **`- suasana | <mood>`** per shot (`tenang/hangat/tegang/heboh/sedih/lucu/netral`) → `MOOD_TABLE`
+  (realm, kabut, exposure, ambience, sun, guncangan) dengan blend halus 0,45 dtk antar-shot. Bila
+  kosong, `genericShotMoodKey()` menyimpulkannya dari stempel besar/kilat kuat (`heboh`), nada dialog
+  (`tegang/sedih/hangat/lucu`), atau `netral`.
+- **Akting otomatis**: `genericToneOf()` membaca kata kunci & tanda baca dialog → `genericExprForTone()`
+  (ekspresi pembicara), `genericReactExpr()` (reaksi pendengar), gestur khas (marah/sedih/seru/heran/
+  senang) di `buildGenericActors()`. Stempel/kilat tetap memicu kaget sesaat.
+- **Uji**: `examples/naskah-mini-contoh.md` → probe 0 page error, 498 frame; stills diperiksa pada
+  S02 `dekat` (MBOK), S03 `heboh` (BIBO + stempel PEDAS!), S04 `dekat` (MBOK) + kartu akhir adaptif.
+  Naskah uji horor 5 shot tanpa petunjuk kamera/mood (`gaya: horor`) → probe 0 page error, kamera
+  otomatis `lebar → rendah → rendah → aksi → sedang` dengan mood sedih/tegang otomatis.
+- **Kartu akhir generik** (`genericEndCardStart`) kini mulai 0,12 dtk setelah event terakhir dan
+  minimal 2 dtk, sehingga dialog shot terakhir tidak tertutup kartu.
+- **Contoh ber-waktu diperbarui**: `examples/naskah-contoh-singkat.md` (SATE LEVEL 5) memakai
+  `gauge: PEDAS`, `gaya: komedi`, dan S04 5,2 dtk → total 15,0 dtk / 450 frame; dialog & stempel
+  `SEGAR!` tidak lagi tertutup kartu akhir. Render ulang diverifikasi: probe 0 page error,
+  `check-finale` SEMUA CEK LULUS (h264 High 1080x1920 30/1 + AAC 44,1 kHz stereo, 43,10 MB,
+  loudness mean -19,9 dB / peak 0,0 dB), stills S01–S04 & kartu akhir diperiksa.
+- **Regresi JAMU setelah perubahan**: `probe` 0 page error; still `t=3.4` & `t=12.35` identik hash
+  dengan `out/finale-stills`; `check-finale` film JAMU lama tetap SEMUA CEK LULUS.

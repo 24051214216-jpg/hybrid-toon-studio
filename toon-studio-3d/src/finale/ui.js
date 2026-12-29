@@ -370,11 +370,25 @@ function drawTitleCardGeneric(ctx, t) {
   ctx.restore();
 }
 
+// Kartu akhir generik: berdurasi adaptif supaya dialog shot terakhir tidak tertutup semua.
+export function genericEndCardStart(dur = DUR, dlg = DIALOGUE, pr = PROMPTS, st = STAMPS, fl = FLASHES) {
+  let last = 0;
+  for (const p of pr) last = Math.max(last, p.fade || 0);
+  for (const d of dlg) last = Math.max(last, d.end || 0);
+  for (const s of st) last = Math.max(last, (s.t || 0) + (s.life || 1));
+  for (const f of fl) last = Math.max(last, (f.t || 0) + (f.dur || 0.35));
+  const cardMin = Math.min(2.0, Math.max(1.2, dur * 0.14));
+  const cardMax = Math.min(3.35, Math.max(2.0, dur * 0.22));
+  return Math.max(0, Math.min(dur - cardMin, Math.max(dur - cardMax, last + 0.12)));
+}
+
 function drawEndCardGeneric(ctx, t) {
-  const tStart = Math.max(0, DUR - 3.35), tFull = tStart + 0.62;
+  const tStart = genericEndCardStart(), cardLen = Math.max(0.5, DUR - tStart);
+  const tFull = tStart + Math.min(0.5, cardLen * 0.3);
   if (t < tStart) return;
   const a = smooth(seg(t, tStart, tFull));
-  const black = smooth(seg(t, DUR - 0.95, DUR - 0.35));
+  const blackStart = Math.max(tFull + 0.1, DUR - Math.min(0.55, cardLen * 0.28));
+  const black = smooth(seg(t, blackStart, DUR - 0.08));
   ctx.save();
   const g = ctx.createRadialGradient(540, 900, 60, 540, 900, 1150);
   g.addColorStop(0, `rgba(8,10,20,${0.80 * a})`); g.addColorStop(0.6, `rgba(4,6,14,${0.90 * a})`); g.addColorStop(1, `rgba(1,2,6,${0.96 * a})`);

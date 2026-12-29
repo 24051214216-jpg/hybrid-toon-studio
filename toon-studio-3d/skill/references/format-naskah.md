@@ -13,6 +13,7 @@ penulis: Nama Penulis
 tagline: Kutipan singkat untuk kartu akhir
 subjudul: Baris kecil di bawah judul (opsional)
 gauge: ENERGI              (opsional; label gauge kiri, default ENERGI)
+gaya: komedi               (opsional: komedi|lucu|hangat|aksi|horor|misteri|drama; default komedi)
 preset: jamu               (opsional; hanya untuk film JAMU LEVEL 5)
 durasi: 46.4               (opsional; harus sama dengan jumlah durasi shot)
 
@@ -81,11 +82,64 @@ Kata dipisah spasi. Baris dialog diurutkan otomatis berdasar waktu mulai.
 Kilatan layar penuh + guncangan kamera + percikan partikel. Default `amp=0.3`, `dur=0.35`,
 `warna=1.0,0.88,0.66`.
 
+### Mode tanpa waktu (paling mudah — disarankan)
+
+Semua event boleh ditulis **tanpa angka waktu**; tulis saja urutannya di dalam shot dan waktu
+dihitung otomatis (berurutan: prompt → dialog → stempel → kilat), dengan sisa waktu untuk kartu akhir.
+
+```markdown
+## S02 | 4.2 | Racikan Rahasia
+- pemain | MBOK | MBOK SARI | #a83457 | #ffe3ee
+- kamera | dekat                 (opsional; boleh dihapus)
+- prompt | teks=mbok.racik(level=5) | hasil=rahasia · 5 lapis
+- dialog | MBOK | Ini resep rahasia, Le. Jangan serakah.
+- stempel | teks=WUSSS! | pos=540,560 | big=1
+- kilat | amp=0.55
+- dialog | BIBO | Manis sekali! Aku mau lagi!
+```
+
+- `prompt` tanpa `tulis/kirim`: muncul di awal shot, dikirim otomatis.
+- `dialog` tanpa rentang: mulai setelah prompt; semua baris dibagi rata (dipercepat bila shot sempit).
+- `stempel` tanpa `t`: setelah prompt; `kilat` tanpa `t`: otomatis menempel ke stempel pertama.
+- Jangan mencampur mode tanpa waktu dengan field waktu (`t=`, `tulis=`, `kirim=`, `ts=`, `end=`)
+  pada event yang sama. Shot boleh berisi campuran event ber-waktu dan tanpa waktu.
+- Contoh lengkap: `examples/naskah-mini-contoh.md` (4 shot, 16.6 dtk, tanpa satu pun angka waktu).
+
+### Sutradara otomatis: `kamera`, `suasana`, `gaya`
+
+Tanpa panduan kamera, sutradara generik memilih sendiri. Bila ingin mengarahkan, tulis opsional:
+
+- `- kamera | <jenis>` di dalam shot (alias Inggris diterima):
+  `lebar`/`wide` (establishing), `sedang`/`medium`, `dekat`/`close`, `rendah`/`low`,
+  `tinggi`/`high`, `aksi`/`action`, `detail`/`makro`, `penutup`/`outro`.
+  Kamera selalu membidik **pembicara pertama di shot itu** (atau pemain aktif pertama).
+- `- suasana | <mood>`: `tenang`, `hangat`, `tegang`, `heboh`, `sedih`, `lucu`, `netral`.
+  Mood mengubah realm pedas, kabut, exposure, ambience, cahaya matahari, dan guncangan kamera
+  (blend halus 0.45 dtk antar-shot). Bila tidak ditulis, mood disimpulkan dari isi shot:
+  `big=1`/kilat ≥ 0.45 → `heboh`; dialog marah → `tegang`; dialog sedih → `sedih`;
+  semua dialog senang → `hangat`; dialog seru (`!`) → `lucu`.
+- `gaya: <gaya>` di header: `komedi`/`lucu` (default), `hangat`, `aksi`, `horor`, `misteri`,
+  `drama`. Gaya mengatur exposure, warna cahaya, kabut, bloom, kekuatan guncangan, FOV, dan
+  kecenderungan pilihan kamera (mis. `horor` → rendah/tinggi/detail; `aksi` → aksi/rendah).
+
+Aturan pilih kamera otomatis (bila `- kamera` tidak ditulis):
+1. Shot pertama → `lebar`.
+2. Shot terakhir → `penutup` bila tanpa dialog; `dekat` (sedih), `aksi` (heboh), atau `sedang` bila ada dialog.
+3. Shot dengan stempel `big=1` atau kilat `amp ≥ 0.45` (atau mood `heboh`) → `aksi`.
+4. Shot dengan satu baris dialog ≤ 4 kata → `dekat`.
+5. Lainnya → campuran pola gaya + suasana (`tegang` → `rendah`, `sedih` → `dekat`, tiap shot ke-4 → `tinggi`).
+
+Ekspresi & gestur otomatis mengikuti **nada dialog** (kata kunci seperti *pedas/terbakar/awas* → marah,
+*sedih/maaf* → sedih, `!` → seru, `?` → heran, *enak/mantap/segar* → senang). Pendengar di panggung
+ikut bereaksi; stempel/kilat memicu kaget sesaat.
+
 ## 3. Mode film
 
-- **Generik** (default; tanpa `preset`): sutradara generik memilih 6 pola kamera berdasarkan indeks shot,
-  menempatkan pemain aktif di slot panggung, memakai ekspresi/gerak tubuh generik, partikel uap+bara,
-  dan overlay kartu judul/akhir dari `META` (judul, subjudul, tagline, daftar pemain, jumlah detik).
+- **Generik** (default; tanpa `preset`): sutradara generik (`filmAtGeneric`) memilih 8 pola kamera
+  (lebar, sedang, dekat, rendah, tinggi, aksi, detail, penutup) yang membidik pembicara tiap shot,
+  menempatkan pemain aktif di slot panggung, memakai ekspresi/gerak tubuh dari nada dialog,
+  mood per shot (eksplisit/otomatis), gaya (`gaya`), partikel uap+bara+percikan, dan overlay kartu
+  judul/akhir dari `META` (judul, subjudul, tagline, daftar pemain, jumlah detik).
   Audio memakai `tools/make-timeline-audio.mjs` (musik latar, ketikan prompt, blip dialog, whoosh cut,
   dentum stempel/kilat, gong penutup) — murni JS deterministik.
 - **Preset `jamu`**: hanya untuk film "JAMU LEVEL 5" (46.4 dtk, 12 shot) — memakai sutradara khusus
@@ -95,8 +149,10 @@ Kilatan layar penuh + guncangan kamera + percikan partikel. Default `amp=0.3`, `
 ## 4. Tips menulis naskah yang bagus
 
 - Shot pembuka 3–4 dtk untuk kartu judul; shot terakhir sisakan ±3 dtk untuk kartu akhir.
+- Gunakan mode tanpa waktu bila tidak butuh presisi; pakai `tulis/kirim/ts` hanya bila perlu sinkron ketat.
 - Satu prompt tiap 3–5 dtk; beri `tulis` ±0.6–1.4 dtk dan `kirim` di dalam shot.
 - Dialog 4–10 kata per baris; jangan tumpang tindih dua pembicara pada waktu yang sama bila tidak perlu.
 - Stempel ditempatkan di area atas/tengah (y 300–800) agar tidak menutup caption (y ±1500–1750).
 - Kilat `amp` 0.25–0.6; padukan dengan stempel besar (`big=1`) untuk pukulan komedi.
-- Uji dulu: `node tools/naskah-ke-timeline.mjs naskah.md --check`.
+- Mulai dari `templates/naskah-template.md`, isi cerita, lalu uji:
+  `node tools/naskah-ke-timeline.mjs naskah.md --check`.

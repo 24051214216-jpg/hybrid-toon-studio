@@ -744,6 +744,86 @@ const BACK_SLOTS = [
   { pos: [-0.95, 0, -2.45], scale: 1.80, flip: 1 },
   { pos: [1.05, 0, -2.75], scale: 1.80, flip: -1 },
 ];
+// Profil gaya (META.gaya) — mengatur mood warna/cahaya, energi, dan ritme kamera tanpa kode.
+const STYLE_TABLE = {
+  komedi:  { exposure: 1.05, amb: 1.05, sun: 1.02, fog: 0.95, bloom: 0.72, realmBase: 0.10, realmGain: 0.85, shake: 0.95, fov: 0 },
+  lucu:    { exposure: 1.05, amb: 1.05, sun: 1.02, fog: 0.95, bloom: 0.72, realmBase: 0.10, realmGain: 0.85, shake: 0.95, fov: 0 },
+  hangat:  { exposure: 1.04, amb: 1.06, sun: 1.04, fog: 0.92, bloom: 0.74, realmBase: 0.10, realmGain: 0.75, shake: 0.8, fov: -1 },
+  aksi:    { exposure: 1.01, amb: 0.94, sun: 1.07, fog: 1.12, bloom: 0.66, realmBase: 0.16, realmGain: 1.20, shake: 1.35, fov: -3 },
+  horor:   { exposure: 0.94, amb: 0.82, sun: 0.88, fog: 1.38, bloom: 0.56, realmBase: 0.05, realmGain: 0.75, shake: 1.1, fov: 2 },
+  misteri: { exposure: 0.97, amb: 0.88, sun: 0.92, fog: 1.26, bloom: 0.62, realmBase: 0.07, realmGain: 0.9, shake: 0.95, fov: 1 },
+  drama:   { exposure: 1.03, amb: 1.0, sun: 0.98, fog: 1.08, bloom: 0.7, realmBase: 0.08, realmGain: 0.65, shake: 0.6, fov: -1 },
+};
+const STYLE_KEY = String(META.gaya || 'komedi').toLowerCase();
+const STYLE = STYLE_TABLE[STYLE_KEY] || STYLE_TABLE.komedi;
+const STYLE_NAME = STYLE_TABLE[STYLE_KEY] ? STYLE_KEY : 'komedi';
+const MOOD_TABLE = {
+  netral:  { realm: 1.0, fog: 1.0, expo: 0, shake: 1.0, amb: 1.0, sun: 1.0 },
+  tenang:  { realm: 0.62, fog: 0.86, expo: 0.025, shake: 0.7, amb: 1.03, sun: 1.0 },
+  hangat:  { realm: 0.8, fog: 0.96, expo: 0.02, shake: 0.8, amb: 1.04, sun: 1.03 },
+  tegang:  { realm: 1.18, fog: 1.14, expo: -0.025, shake: 1.1, amb: 0.96, sun: 0.98 },
+  heboh:   { realm: 1.42, fog: 1.04, expo: -0.01, shake: 1.35, amb: 0.98, sun: 1.02 },
+  sedih:   { realm: 0.55, fog: 1.2, expo: -0.04, shake: 0.5, amb: 0.92, sun: 0.94 },
+  lucu:    { realm: 1.0, fog: 0.95, expo: 0.02, shake: 1.05, amb: 1.04, sun: 1.02 },
+};
+const MOOD_ALIAS = { sepi: 'tenang', damai: 'tenang', takut: 'tegang', seru: 'heboh', ramai: 'heboh', sedih: 'sedih', murung: 'sedih', komedi: 'lucu', kocak: 'lucu', aksi: 'heboh' };
+function genericShotAt(t) {
+  for (const s of SHOTS) if (t >= s.t0 && t < s.t1) return s;
+  return SHOTS[SHOTS.length - 1] || {};
+}
+// Analisis baris dialog → nada emosi (untuk ekspresi & gestur otomatis).
+function genericToneOf(text) {
+  const s = String(text || ''), l = s.toLowerCase();
+  if (/takut|sedih|menangis|nangis|hiks|maaf|kasihan|lemas|sakit/.test(l)) return 'sad';
+  if (/pedas|panas|terbakar|meledak|bom|hajar|serang|awas|jangan|berhenti|marah|brengsek|kotor|serakah/.test(l)) return 'angry';
+  if (/[!]/.test(s)) return 'excited';
+  if (/[?]/.test(s)) return 'question';
+  if (/mantap|enak|manis|seru|hebat|bagus|senang|suka|asik|segar|makasih/.test(l)) return 'happy';
+  return 'neutral';
+}
+const TALK_LINES = DIALOGUE.map(d => ({
+  tag: d.tag, start: d.ts[0], end: d.end, ws: d.ws, text: d.ws.join(' '),
+  tone: genericToneOf(d.ws.join(' ')), exclaim: /[!]/.test(d.ws.join(' ')), ask: /[?]/.test(d.ws.join(' ')),
+  words: d.ws.length,
+})).sort((a, b) => a.start - b.start);
+function genericActiveLine(t) {
+  let best = null;
+  for (const l of TALK_LINES) {
+    if (t >= l.start - 0.03 && t <= l.end + 0.42) { if (!best || l.start >= best.start) best = l; }
+  }
+  return best;
+}
+
+// Suasana tiap shot: dari field `suasana` bila ada; kalau kosong, disimpulkan dari isi shot.
+function genericShotLines(sh) {
+  return TALK_LINES.filter(l => l.start >= sh.t0 - 0.03 && l.start < sh.t1 + 0.03);
+}
+function genericShotMoodKey(sh) {
+  if (sh.mood) return MOOD_ALIAS[sh.mood] || sh.mood;
+  const lines = genericShotLines(sh);
+  const flashes = FLASHES.filter(f => f.t >= sh.t0 - 0.02 && f.t < sh.t1 + 0.02);
+  const maxAmp = flashes.reduce((m, f) => Math.max(m, f.amp || 0), 0);
+  const bigStamp = STAMPS.some(s => s.big && s.t >= sh.t0 - 0.02 && s.t < sh.t1 + 0.02);
+  if (maxAmp >= 0.45 || bigStamp) return 'heboh';
+  if (lines.some(l => l.tone === 'angry')) return 'tegang';
+  if (lines.some(l => l.tone === 'sad')) return 'sedih';
+  if (lines.length && lines.every(l => l.tone === 'happy')) return 'hangat';
+  if (lines.some(l => l.tone === 'excited')) return 'lucu';
+  return 'netral';
+}
+// Suasana ber-blend halus antar-shot (0.45 dtk) supaya cahaya tidak "patah".
+function genericMoodAt(t) {
+  const sh = genericShotAt(t);
+  const idx = Math.max(0, SHOTS.indexOf(sh));
+  const cur = MOOD_TABLE[genericShotMoodKey(sh)] || MOOD_TABLE.netral;
+  const prev = idx > 0 ? (MOOD_TABLE[genericShotMoodKey(SHOTS[idx - 1])] || MOOD_TABLE.netral) : cur;
+  const k = idx > 0 && cur !== prev ? smooth(clamp((t - sh.t0) / 0.45)) : 1;
+  return {
+    realm: lerp(prev.realm, cur.realm, k), fog: lerp(prev.fog, cur.fog, k), expo: lerp(prev.expo, cur.expo, k),
+    shake: lerp(prev.shake, cur.shake, k), amb: lerp(prev.amb, cur.amb, k), sun: lerp(prev.sun, cur.sun, k),
+  };
+}
+
 const GENERIC_ROLES = (() => {
   const active = [];
   for (const tag of Object.keys(SPEAKERS)) {
@@ -771,30 +851,100 @@ const GENERIC_ROLES = (() => {
   return { active, slots };
 })();
 
+// 8 pola kamera siap pakai; titik bidik mengikuti aktor utama (pembicara) di tiap shot.
+const CAM_KIND = {
+  lebar: 'lebar', wide: 'lebar', jauh: 'lebar', establishing: 'lebar', buka: 'lebar',
+  sedang: 'sedang', medium: 'sedang', normal: 'sedang',
+  dekat: 'dekat', close: 'dekat', closeup: 'dekat', potret: 'dekat', fokus: 'dekat',
+  rendah: 'rendah', low: 'rendah', heroik: 'rendah', bawah: 'rendah',
+  tinggi: 'tinggi', high: 'tinggi', atas: 'tinggi', drone: 'tinggi',
+  aksi: 'aksi', action: 'aksi', heboh: 'aksi', seru: 'aksi', kejar: 'aksi',
+  detail: 'detail', makro: 'detail', ekstrem: 'detail', extreme: 'detail',
+  penutup: 'penutup', outro: 'penutup', akhir: 'penutup', pullback: 'penutup', tutup: 'penutup',
+};
+const CAM_PATTERN = ['sedang', 'rendah', 'dekat', 'tinggi', 'sedang', 'aksi', 'dekat', 'rendah'];
+const STYLE_CAM_BIAS = {
+  komedi: ['sedang', 'dekat', 'rendah', 'tinggi', 'aksi'],
+  lucu: ['sedang', 'dekat', 'rendah', 'tinggi', 'aksi'],
+  hangat: ['sedang', 'dekat', 'tinggi', 'sedang', 'dekat'],
+  drama: ['sedang', 'dekat', 'tinggi', 'dekat', 'sedang'],
+  aksi: ['aksi', 'rendah', 'aksi', 'sedang', 'dekat'],
+  horor: ['rendah', 'tinggi', 'dekat', 'detail', 'sedang'],
+  misteri: ['tinggi', 'detail', 'rendah', 'sedang', 'dekat'],
+};
+function genericSlotForTag(tag) {
+  const rig = TAG2RIG[String(tag || '').toUpperCase()];
+  if (!rig) return null;
+  return GENERIC_ROLES.slots.find(s => s.rig === rig) || null;
+}
+function genericShotLead(sh) {
+  const lines = genericShotLines(sh);
+  for (const l of lines) { const s = genericSlotForTag(l.tag); if (s && s.active) return s; }
+  return GENERIC_ROLES.slots.find(s => s.active) || { pos: [0.60, 0, 0.85], flip: 1 };
+}
+function genericCamPreset(kind, lead) {
+  const x = lead.pos[0], z = lead.pos[2];
+  switch (kind) {
+    case 'lebar': return { e0: [0.0, 3.30, 13.2], e1: [0.25, 2.45, 9.5], g0: [0.0, 2.05, -2.6], g1: [0.05, 1.62, -1.35], f0: 44, f1: 46 };
+    case 'dekat': return { e0: [x + 0.42, 1.66, z + 4.0], e1: [x + 0.28, 1.56, z + 3.6], g0: [x * 0.98, 1.31, z], g1: [x * 0.98, 1.29, z], f0: 40, f1: 38 };
+    case 'rendah': return { e0: [x + 0.50, 0.62, z + 5.0], e1: [x + 0.35, 0.52, z + 4.5], g0: [x * 0.97, 1.55, z], g1: [x * 0.97, 1.70, z], f0: 50, f1: 53 };
+    case 'tinggi': return { e0: [x - 0.30, 3.85, z + 4.8], e1: [x - 0.10, 3.45, z + 4.3], g0: [x * 0.97, 1.15, z], g1: [x * 0.97, 1.12, z], f0: 48, f1: 50 };
+    case 'aksi': return { e0: [x + 0.70, 1.66, z + 4.2], e1: [x + 0.35, 1.18, z + 3.25], g0: [x * 0.95, 1.40, z], g1: [x * 0.95, 1.24, z], f0: 46, f1: 39 };
+    case 'detail': return { e0: [x + 0.22, 1.36, z + 2.55], e1: [x + 0.14, 1.30, z + 2.3], g0: [x * 0.99, 1.28, z], g1: [x * 0.99, 1.26, z], f0: 36, f1: 34 };
+    case 'penutup': return { e0: [0.42, 2.30, 10.6], e1: [0.15, 2.85, 13.0], g0: [0.10, 1.45, 0.0], g1: [0.20, 1.5, 0.2], f0: 46, f1: 45 };
+    case 'sedang':
+    default: return { e0: [x + 0.55, 1.95, z + 5.3], e1: [x + 0.35, 1.85, z + 4.85], g0: [x * 0.95, 1.34, z], g1: [x * 0.95, 1.30, z], f0: 44, f1: 42 };
+  }
+}
+function genericResolveCam(hint) {
+  if (!hint) return '';
+  return CAM_KIND[String(hint).trim().toLowerCase()] || '';
+}
+function genericAutoCam(sh, i, n) {
+  if (i === 0) return 'lebar';
+  const md = genericShotMoodKey(sh);
+  const lines = genericShotLines(sh);
+  // Shot terakhir: tanpa dialog → tarik kamera jauh (penutup); dengan dialog → tetap fokus ke pembicara.
+  if (i === n - 1) {
+    if (!lines.length) return 'penutup';
+    if (md === 'sedih') return 'dekat';
+    if (md === 'heboh') return 'aksi';
+    return 'sedang';
+  }
+  if (md === 'heboh') return 'aksi';
+  const hasBig = STAMPS.some(s => s.big && s.t >= sh.t0 - 0.02 && s.t < sh.t1 + 0.02);
+  const maxAmp = FLASHES.filter(f => f.t >= sh.t0 - 0.02 && f.t < sh.t1 + 0.02).reduce((m, f) => Math.max(m, f.amp || 0), 0);
+  if (hasBig || maxAmp >= 0.45) return 'aksi';
+  if (lines.length === 1 && lines[0].words <= 4) return 'dekat';
+  if (lines.length > 0 && lines.every(l => l.words <= 3) && sh.t1 - sh.t0 < 4.5) return 'dekat';
+  const bias = STYLE_CAM_BIAS[STYLE_NAME] || STYLE_CAM_BIAS.komedi;
+  const order = [bias[(i - 1) % bias.length], CAM_PATTERN[(i - 1) % CAM_PATTERN.length], bias[i % bias.length], CAM_PATTERN[i % CAM_PATTERN.length]];
+  if (md === 'tegang') order.unshift('rendah');
+  if (md === 'sedih') order.unshift('dekat');
+  if (md === 'hangat' || md === 'lucu') order.unshift('sedang');
+  if (i % 4 === 2) order.unshift('tinggi');
+  return order[0];
+}
+
 let _genCams = null;
 function genericCams() {
   if (_genCams) return _genCams;
-  const P = [
-    { e0: [0.0, 3.30, 13.2], e1: [0.25, 2.45, 9.5], g0: [0.0, 2.05, -2.6], g1: [0.05, 1.62, -1.35], f0: 44, f1: 46 },
-    { e0: [-1.25, 2.02, 6.20], e1: [-0.98, 1.90, 5.75], g0: [-0.43, 1.28, 0.0], g1: [-0.42, 1.25, 0.0], f0: 44, f1: 42 },
-    { e0: [1.42, 1.72, 6.15], e1: [1.30, 1.60, 5.65], g0: [1.05, 1.22, 0.80], g1: [1.02, 1.20, 0.80], f0: 44, f1: 42 },
-    { e0: [0.10, 0.86, 8.0], e1: [0.05, 1.0, 8.55], g0: [0.25, 1.95, -0.35], g1: [0.22, 1.85, -0.4], f0: 53, f1: 55 },
-    { e0: [0.98, 1.42, 5.00], e1: [0.90, 1.36, 4.62], g0: [0.80, 1.25, 1.05], g1: [0.80, 1.20, 1.05], f0: 37, f1: 35 },
-    { e0: [0.42, 2.30, 10.6], e1: [0.15, 2.05, 9.4], g0: [0.10, 1.45, 0.0], g1: [0.25, 1.5, 0.2], f0: 46, f1: 47 },
-  ];
-  const pattern = [2, 1, 3, 4, 2, 5, 3, 1, 4, 2];
+  const n = SHOTS.length;
   _genCams = SHOTS.map((sh, i) => {
-    let idx = i === 0 ? 0 : (i === SHOTS.length - 1 ? 5 : pattern[(i - 1) % pattern.length]);
-    if (idx === 1 && GENERIC_ROLES.active.length < 2) idx = 2;
-    return { t0: sh.t0, t1: sh.t1, ...P[idx] };
+    const lead = genericShotLead(sh);
+    const kind = genericResolveCam(sh.cam) || genericAutoCam(sh, i, n);
+    const p = genericCamPreset(kind, lead);
+    const fov = STYLE.fov || 0;
+    return { t0: sh.t0, t1: sh.t1, kind, ...p, f0: p.f0 + fov, f1: p.f1 + fov };
   });
   return _genCams;
 }
 
 function genericShakeAt(t) {
-  let amp = 0, freq = 29;
+  const mult = STYLE.shake * genericMoodAt(t).shake;
+  let amp = 0.004 * Math.max(0, mult - 0.7), freq = 29;
   for (const f of FLASHES) {
-    if (t >= f.t) { const k = Math.exp(-(t - f.t) / 0.55) * (0.02 + 0.085 * f.amp); if (k > amp) { amp = k; freq = 26 + Math.round(f.amp * 12); } }
+    if (t >= f.t) { const k = Math.exp(-(t - f.t) / 0.55) * (0.02 + 0.085 * f.amp) * mult; if (k > amp) { amp = k; freq = 26 + Math.round(f.amp * 12); } }
   }
   return { amp, freq };
 }
@@ -823,29 +973,70 @@ function genericEvent(t, win = 0.9) {
   return best;
 }
 
+// Ekspresi & gestur otomatis dari nada dialog (kata kunci + tanda baca).
+function genericExprForTone(tone, t, seed) {
+  const wob = Math.floor(t * 1.7 + seed * 5);
+  if (tone === 'angry') return 'angry';
+  if (tone === 'sad') return 'sad';
+  if (tone === 'excited') return (wob % 2 === 0) ? 'happy' : 'laughing';
+  if (tone === 'question') return (wob % 2 === 0) ? 'surprised' : 'smug';
+  if (tone === 'happy') return 'happy';
+  return (wob % 2 === 0) ? 'neutral' : 'smug';
+}
+function genericReactExpr(tone, t, seed) {
+  const wob = Math.floor(t * 1.3 + seed * 7);
+  if (tone === 'angry') return (wob % 3 === 0) ? 'surprised' : 'awkward';
+  if (tone === 'sad') return 'sad';
+  if (tone === 'excited') return (wob % 2 === 0) ? 'surprised' : 'happy';
+  if (tone === 'question') return 'surprised';
+  if (tone === 'happy') return (wob % 2 === 0) ? 'happy' : 'laughing';
+  return (wob % 3 === 0) ? 'happy' : 'neutral';
+}
+
 function buildGenericActors(t) {
   const list = [];
   const ev = genericEvent(t, 0.9);
+  const line = genericActiveLine(t);
+  const lineTag = line ? String(line.tag).toUpperCase() : '';
+  const reactK = line ? clamp(1 - Math.max(0, t - line.end) / 0.35) : 0;
   for (const r of GENERIC_ROLES.slots) {
     const tag = r.tag || String(r.rig).toUpperCase();
+    const tagU = String(tag).toUpperCase();
     const seed = 0.13 + r.index * 0.171 + (r.rig.charCodeAt(0) % 7) * 0.037;
     const talking = r.active && talkAt(tag, t);
+    const isSpeaker = r.active && !!line && lineTag === tagU;
     const evK = ev ? clamp(1 - (t - ev.t) / (ev.big ? 1.05 : 0.7)) : 0;
+    const tone = isSpeaker ? line.tone : (line && r.active && reactK > 0.05 ? line.tone : null);
     let expr = 'neutral';
     if (ev && ev.kind === 'flash' && evK > 0.12) expr = 'shock';
     else if (ev && ev.kind === 'stamp' && evK > 0.22) expr = 'surprised';
-    else if (talking) expr = (Math.floor(t * 1.7 + seed * 5) % 2 === 0) ? 'happy' : 'smug';
+    else if (talking) expr = genericExprForTone(line ? line.tone : 'neutral', t, seed);
+    else if (line && r.active && reactK > 0.05) expr = genericReactExpr(line.tone, t, seed);
     else if (r.active) expr = (Math.floor((t + seed * 3.1) * 0.45) % 3 === 0) ? 'happy' : 'neutral';
     else expr = (Math.floor((t + seed * 4.3) * 0.33) % 4 === 0) ? 'smug' : 'neutral';
+
     const idleArm = r.active ? 0.12 : 0.06;
-    const pose = {
-      dy: 4 * Math.sin(t * 1.9 + seed * 9) + (talking ? 2 * Math.sin(t * 11 + seed * 4) : 0) + (evK > 0.3 ? 3 * Math.sin(t * 26) * evK : 0),
-      torso: 0.025 * Math.sin(t * 1.5 + seed * 7),
-      head: 0.028 * Math.sin(t * 1.3 + seed * 5) + (talking ? 0.03 * Math.sin(t * 8 + seed * 3) : 0) - 0.03 * evK,
-      armL: idleArm + 0.07 * Math.sin(t * 1.8 + seed * 6) + (talking ? 0.20 + 0.10 * Math.sin(t * 7.5 + seed * 4) : 0) + evK * 0.45,
-      armR: -idleArm - 0.07 * Math.sin(t * 1.8 + seed * 6 + 0.5) - (talking ? 0.20 + 0.10 * Math.sin(t * 7.5 + seed * 4 + 1.1) : 0) - evK * 0.45,
-      rot: evK > 0.05 ? 0.02 * Math.sin(t * 24) * evK : 0,
-    };
+    let dy = 4 * Math.sin(t * 1.9 + seed * 9) + (talking ? 2 * Math.sin(t * 11 + seed * 4) : 0) + (evK > 0.3 ? 3 * Math.sin(t * 26) * evK : 0);
+    let torso = 0.025 * Math.sin(t * 1.5 + seed * 7);
+    let head = 0.028 * Math.sin(t * 1.3 + seed * 5) + (talking ? 0.03 * Math.sin(t * 8 + seed * 3) : 0) - 0.03 * evK;
+    let armL = idleArm + 0.07 * Math.sin(t * 1.8 + seed * 6) + (talking ? 0.20 + 0.10 * Math.sin(t * 7.5 + seed * 4) : 0) + evK * 0.45;
+    let armR = -idleArm - 0.07 * Math.sin(t * 1.8 + seed * 6 + 0.5) - (talking ? 0.20 + 0.10 * Math.sin(t * 7.5 + seed * 4 + 1.1) : 0) - evK * 0.45;
+    let rot = evK > 0.05 ? 0.02 * Math.sin(t * 24) * evK : 0;
+    // Gestur khas sesuai nada kalimat (hanya saat bicara / mendengarkan baris aktif)
+    if (tone && (talking || isSpeaker)) {
+      if (tone === 'angry') { armL += 0.34 + 0.10 * Math.sin(t * 13 + seed); armR -= 0.34 + 0.10 * Math.sin(t * 13 + seed + 1.3); head += 0.05; torso += 0.04 * Math.sin(t * 9); dy += 2 * Math.abs(Math.sin(t * 10)); }
+      else if (tone === 'excited') { armL += 0.30 + 0.14 * Math.sin(t * 9 + seed); armR -= 0.16; dy += 3 * Math.abs(Math.sin(t * 8.5)); head -= 0.03; }
+      else if (tone === 'sad') { armL -= 0.10; armR += 0.10; head += 0.08; torso += 0.05; dy -= 1.5; }
+      else if (tone === 'question') { head += 0.07 + 0.03 * Math.sin(t * 3 + seed); armR -= 0.22; }
+      else if (tone === 'happy') { armL += 0.12; armR -= 0.12; dy += 2 * Math.abs(Math.sin(t * 5.2 + seed * 3)); }
+    } else if (tone && r.active) {
+      // pendengar ikut bereaksi halus
+      if (tone === 'excited') dy += 2.2 * Math.abs(Math.sin(t * 7 + seed * 3));
+      else if (tone === 'angry') { head -= 0.03; armL += 0.08; armR -= 0.08; }
+      else if (tone === 'sad') head += 0.05;
+      else if (tone === 'question') head += 0.04;
+    }
+    const pose = { dy, torso, head, armL, armR, rot };
     list.push(mkActor(r.rig, [r.pos[0], r.pos[1], r.pos[2]], r.scale, {
       expr, pose, talk: talking, seed, flip2d: r.flip, rim: { strength: r.active ? 1.25 : 0.85 },
       lightMul: r.active ? 1.10 : 1.03, main: true, reflect: true, isJarot: r.rig === 'jarot',
@@ -912,15 +1103,16 @@ function buildGenericParticles(t, focus) {
 function filmAtGeneric(t) {
   t = clamp(t, 0, DURATION);
   const camera = genericCamAt(t);
-  let flash = 0, realm = 0.10;
+  const md = genericMoodAt(t);
+  let flash = 0, evR = 0;
   for (const f of FLASHES) if (t >= f.t) {
     const k = (t - f.t) / (f.dur * 0.5);
     flash += f.amp * Math.exp(-k) * 0.46;
-    realm += 0.26 * f.amp * Math.exp(-(t - f.t) / 1.25);
+    evR += 0.26 * f.amp * Math.exp(-(t - f.t) / 1.25);
   }
-  for (const s of STAMPS) if (t >= s.t) realm += (s.big ? 0.10 : 0.05) * Math.exp(-(t - s.t) / 1.1);
-  realm = clamp(realm, 0, 0.92);
-  const heat = clamp(0.18 + realm * 0.85, 0, 1);
+  for (const s of STAMPS) if (t >= s.t) evR += (s.big ? 0.10 : 0.05) * Math.exp(-(t - s.t) / 1.1);
+  const realm = clamp(STYLE.realmBase + (md.realm - 1) * 0.36 * STYLE.realmGain + evR * (0.75 + 0.25 * STYLE.realmGain), 0, 0.92);
+  const heat = clamp(0.16 + realm * 0.86, 0, 1);
   const actors = buildGenericActors(t);
   const hero = actors.find(a => a.id === 'bibo') || actors.find(a => a.id !== 'jarot') || actors[0];
   const focus = {
@@ -930,12 +1122,14 @@ function filmAtGeneric(t) {
     kiki: actors.find(a => a.id === 'kiki'),
   };
   const particles = buildGenericParticles(t, focus);
-  const exposure = 1.04 - 0.09 * realm - 0.04 * clamp(flash, 0, 0.4);
+  const exposure = STYLE.exposure + md.expo - 0.085 * realm - 0.04 * clamp(flash, 0, 0.4);
   return {
     t, camera, realm, heat, flash, exposure,
     puddleBoost: 0, reflStrength: 1.0 + 0.08 * realm,
-    jamuPower: 1.0, cauldronLight: 1.0, fogMul: 1 + 0.18 * realm, ambMul: 1, sunMul: 1,
-    bloomStrength: 0.68 - 0.06 * clamp(realm, 0, 1), bloomThreshold: 1.05, bloomKnee: 0.5, aoStrength: 0.85,
+    jamuPower: 1.0, cauldronLight: 1.0,
+    fogMul: STYLE.fog * md.fog * (1 + 0.18 * realm),
+    ambMul: STYLE.amb * md.amb, sunMul: STYLE.sun * md.sun,
+    bloomStrength: STYLE.bloom - 0.06 * clamp(realm, 0, 1), bloomThreshold: 1.05, bloomKnee: 0.5, aoStrength: 0.85,
     debug: 0, actors, particles, focus,
   };
 }

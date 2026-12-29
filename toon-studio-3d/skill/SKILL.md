@@ -66,13 +66,14 @@ Prasyarat: Node 18+ (di mesin ini `D:\Animasi 2D\node.exe` v26), `playwright-cor
 
 | Berkas | Peran |
 |---|---|
-| `examples/naskah-contoh-singkat.md` | Contoh naskah generik (4 shot, 12.8 dtk). |
+| `examples/naskah-contoh-singkat.md` | Contoh naskah generik ber-waktu (4 shot, 15 dtk). |
+| `examples/naskah-mini-contoh.md` | Contoh **mode tanpa waktu** (4 shot, 16.6 dtk, tanpa satu pun angka waktu). |
 | `examples/naskah-jamu-level-5.md` | Naskah JAMU LEVEL 5 (round-trip 100% sama dengan script.js). |
 | `references/format-naskah.md` | **Spesifikasi lengkap format naskah** (wajib dibaca sebelum menulis). |
-| `templates/naskah-template.md` | Kerangka naskah siap isi. |
+| `templates/naskah-template.md` | Kerangka naskah siap isi (ber-waktu + contoh versi tanpa waktu). |
 | `tools/naskah-ke-timeline.mjs` | Parser + validator + emitter: naskah → `script.js` (opsi `--check`, `--json`, `-o`). |
 | `src/finale/script.js` | Timeline aktif (`DURATION`, `META`, `SHOTS`, `PROMPTS`, `SPEAKERS`, `DIALOGUE`, `STAMPS`, `FLASHES`). |
-| `src/finale/film.js` | Sutradara: `IS_JAMU` → jalur JAMU; selain itu `filmAtGeneric(t)` (kamera 6 pola, aktor, partikel, cahaya). |
+| `src/finale/film.js` | Sutradara: `IS_JAMU` → jalur JAMU; selain itu `filmAtGeneric(t)` (8 pola kamera + sutradara otomatis `gaya`/`suasana`/nada dialog, aktor, partikel, cahaya). |
 | `src/finale/ui.js` | Prompt bar, gauge, caption karaoke, stempel, kilat, kartu judul/akhir (`IS_JAMU` vs generik). |
 | `src/finale/world.js` + `shaders*.js` + `gl.js` + `scene.js` + `rig.js` + `meshes.js` | Dunia & pipeline 11 fitur render (dipakai kedua mode). |
 | `tools/make-timeline-audio.mjs` | Audio generik dari timeline → `out/audio-timeline.wav` (44.1 kHz stereo 16-bit). |
@@ -87,11 +88,22 @@ Prasyarat: Node 18+ (di mesin ini `D:\Animasi 2D\node.exe` v26), `playwright-cor
 ## 3. Alur kerja: naskah pengguna → film
 
 ### Langkah 1 — Pahami naskah & petakan pemain
+- **Jangan minta pengguna menghitung waktu, kamera, atau preset.** Pengguna cukup memberi cerita
+  (prosa bebas) atau mengisi `templates/naskah-template.md`; Tugas agent-lah menuliskannya menjadi
+  naskah terstruktur. Untuk hasil tercepat, pakai **mode tanpa waktu**: di tiap shot tulis event
+  berurutan tanpa `t=`/`tulis=`/`kirim=`/`ts=` — waktu dihitung otomatis oleh converter.
+  Contoh siap pakai: `examples/naskah-mini-contoh.md`.
 - Bila pengguna memberi **naskah terstruktur** (sesuai `references/format-naskah.md`), langsung
   validasi. Bila berupa **prosa/ide bebas**, susun dulu versi terstruktur:
   pecah menjadi shot (3–5 dtk/shot; total 10–60 dtk; sisakan ±3 dtk untuk kartu akhir), tentukan
-  pemain, prompt, dialog (boleh otomatis dari rentang waktu), stempel, kilat. Tunjukkan ringkasan
-  atau file naskah sebelum render bila ada ambiguitas besar.
+  pemain, prompt, dialog (boleh otomatis dari rentang waktu atau tanpa waktu), stempel, kilat.
+  Tunjukkan ringkasan atau file naskah sebelum render bila ada ambiguitas besar.
+- **Sutradara otomatis sudah menangani kualitas sinematik dasar tanpa kode tambahan:**
+  kamera membidik pembicara tiap shot (8 pola: `lebar/sedang/dekat/rendah/tinggi/aksi/detail/penutup`),
+  shot ber-stempel besar/kilat kuat otomatis dapat kamera `aksi`, mood per shot (`tenang/hangat/tegang/heboh/sedih/lucu`)
+  mengatur warna-cahaya-kabut-goyangan, ekspresi & gestur tokoh mengikuti nada dialog, dan `gaya`
+  (`komedi/hangat/aksi/horor/misteri/drama`) mengatur tampilan keseluruhan. Semua opsional;
+  tambahkan `- kamera | dekat`, `- suasana | tegang`, atau `gaya: horor` hanya bila ingin mengarahkan.
 - Petakan nama tokoh ke tag rig: `BIBO`, `MOCHI`, `MBOK`/`MBOK_SARI`, `TIKA`, `DUL`, `KIKI`,
   `BAYU`, `TARI`, `GALIH`, `PAKROTI`, `JAROT`/`KAMBING`. Tag lain (mis. `NARATOR`) tetap punya
   caption & suara blip, tetapi tidak butuh rig. Maksimal 5 pemain aktif di panggung depan; rig lain
@@ -127,7 +139,7 @@ node scripts/build-finale.mjs --out out/jamu-level-5-9x16.mp4 --audio out/audio-
   --sheet out/jamu-sheet.jpg --sheet-dir out/sheet-jamu --kf 18
 ```
 
-Render penuh bisa lama (±0,52 dtk/frame di GPU mesin ini: 46,4 dtk ≈ 12 menit; 12,8 dtk ≈ 3,5 menit).
+Render penuh bisa lama (±0,52 dtk/frame di GPU mesin ini: 46,4 dtk ≈ 12 menit; 15 dtk ≈ 4 menit).
 Jalankan di latar belakang dan tulis log ke `D:\Temp\opencode\*.log`; **jangan** polling berulang,
 lanjutkan pekerjaan dokumen/laporan sampai notifikasi selesai. Jangan jalankan Chrome GPU lain
 bersamaan.
@@ -142,10 +154,12 @@ bersamaan.
 - Periksa `proofsheet` 11 fitur: tiap panel harus menunjukkan bukti nyata (lihat bagian 5).
 
 ### Langkah 5 — Perubahan kecil / iterasi cepat
-- Waktu/teks/dialog/stempel → ubah **naskah**, regenerate `script.js`.
-- Kamera/akting generik → `src/finale/film.js` (`genericCams`, `buildGenericActors`,
-  `buildGenericParticles`, `filmAtGeneric`). Overlay generik → `ui.js` (`drawTitleCardGeneric`,
-  `drawEndCardGeneric`, `drawGauge`, prompt/caption/stempel).
+- Waktu/teks/dialog/stempel → ubah **naskah**, regenerate `script.js`. (Hindari mengedit angka waktu
+  di naskah ber-kamera manual; pakai `- kamera`/`- suasana`/`gaya` agar tidak perlu menyentuh kode.)
+- Kamera/akting generik → `src/finale/film.js` (`STYLE_TABLE`, `MOOD_TABLE`, `CAM_KIND`,
+  `genericCamPreset`, `genericCams`, `genericShotMoodKey`, `genericMoodAt`, `genericToneOf`,
+  `buildGenericActors`, `buildGenericParticles`, `filmAtGeneric`). Overlay generik → `ui.js`
+  (`drawTitleCardGeneric`, `drawEndCardGeneric`, `genericEndCardStart`, `drawGauge`, prompt/caption/stempel).
 - Audio generik → `tools/make-timeline-audio.mjs`. Fitur render → `world.js` + `shaders*.js`.
 - Iterasi visual tanpa render penuh:
   `node scripts/render-finale.mjs stills --times 1.8,5.2,8.3 --out D:/Temp/opencode/stX`
@@ -156,8 +170,9 @@ bersamaan.
 
 ## 4. Skema data timeline (`src/finale/script.js`)
 
-- `DURATION` (dtk) dan `META = { judul, fps, resolusi, durasi, penulis?, tagline?, subjudul?, gauge?, preset? }`.
-- `SHOTS = [{ id, t0, t1, title }]` berurutan, `t0` shot pertama = 0.
+- `DURATION` (dtk) dan `META = { judul, fps, resolusi, durasi, penulis?, tagline?, subjudul?, gauge?, gaya?, preset? }`.
+- `SHOTS = [{ id, t0, t1, title, cam?, mood? }]` berurutan, `t0` shot pertama = 0; `cam`/`mood` opsional
+  (`- kamera | ...`, `- suasana | ...`).
 - `PROMPTS = [{ t0, t1, send, fade, txt, out }]` (ketik `t0→t1`, Enter di `send`, hilang di `fade`).
 - `SPEAKERS = { TAG: { name, col, txt } }`.
 - `DIALOGUE = [{ tag, ws: [kata…], ts: [waktu…], end }]`.
@@ -166,7 +181,8 @@ bersamaan.
 - `activeShot(t)` → shot pada waktu `t`.
 
 `META` mengendalikan: judul & pembagian baris kartu judul/akhir, subjudul, tagline, label gauge
-(`gauge` default `ENERGI`; JAMU `PEDAS`), durasi akhir, dan pemilihan preset (`preset: jamu`).
+(`gauge` default `ENERGI`; JAMU `PEDAS`), durasi akhir, `gaya` sutradara generik (default `komedi`),
+dan pemilihan preset (`preset: jamu`).
 
 ## 5. 11 fitur render & buktinya
 
@@ -224,10 +240,13 @@ lampu/magma; reflection mentah menunjukkan dunia terbalik; depth/fog bertingkat;
 
 ## 8. Batasan jujur
 
-- Sutradara generik sengaja sederhana: 6 pola kamera berbasis indeks shot, ekspresi/pose generik,
-  partikel uap+bara+percikan; tidak sehalus koreografi JAMU yang ditulis tangan per beat.
-  Untuk hasil lebih sinematik pada naskah tertentu, tambahkan pola kamera/ekspresi di `film.js`
-  (tetap fungsi murni `t`) atau buat preset baru dengan pola `IS_JAMU` serupa.
+- Sutradara generik kini otomatis: 8 pola kamera mengikuti pembicara tiap shot, 7 `gaya`,
+  7 `suasana` ber-blend halus, ekspresi/gestur dari nada dialog, partikel uap+bara+percikan.
+  Namun tetap tidak sehalus koreografi JAMU yang ditulis tangan per beat (gerobak, terbang,
+  kambing Jarot, gelas jamu, dsb.). Untuk naskah yang butuh koreografi khusus, buat preset baru
+  dengan pola `IS_JAMU` serupa atau tambahkan pola di `film.js` (tetap fungsi murni `t`).
+- Pengguna tidak perlu "membuat dari nol": cukup cerita/prosa atau isi template; agent yang
+  menulis naskah, memilih `gaya`/`kamera`/`suasana` bila perlu, dan menjalankan `build-finale.mjs`.
 - Naskah generik memakai satu dunia panggung (Gang Kelinci) untuk semua cerita; tidak ada latar
   baru per naskah. Aset rig 11 tokoh tetap; tag narator hanya caption/audio.
 - Tanpa TTS; dialog disampaikan caption karaoke + blip audio prosedural.

@@ -3,6 +3,8 @@ fps: 30
 resolusi: 1080x1920
 penulis: Contoh komunitas
 tagline: Pedasnya level lima. Sabarnya level tujuh.
+gauge: PEDAS
+gaya: komedi
 
 ## S01 | 3.6 | Panggung Pasar Malam
 - pemain | NARATOR | SUASANA | #5b6b8c | #e8eefc
@@ -25,7 +27,7 @@ tagline: Pedasnya level lima. Sabarnya level tujuh.
 - stempel | t=7.70 | teks=PEDAS! | pos=540,640 | rot=-0.08 | size=190 | warna=#ffe45c,#ff3d14 | burst=#ff8a2a | life=1.1
 - kilat | t=7.70 | amp=0.3 | dur=0.26 | warna=1.0,0.55,0.30
 
-## S04 | 3.0 | Level Tujuh
+## S04 | 5.2 | Level Tujuh
 - dialog | MBOK | 10.05-11.20 | Tenang, Le. Ini penawarnya.
 - dialog | BIBO | 11.35-12.20 | Es teh level tujuh!
 - stempel | t=12.24 | teks=SEGAR! | pos=420,760 | rot=-0.1 | size=120 | warna=#ecffb8,#8fd63a | burst=#b6ff6a | life=0.9
